@@ -37,6 +37,11 @@
     <symbol id="i-arrow-up-right" viewBox="0 0 24 24">
       <path d="M8 16 16 8m0 0H9m7 0v7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
     </symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24">
+      <rect x="3.5" y="5.5" width="17" height="15" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/>
+      <path d="M3.5 10h17M8 3.5v4M16 3.5v4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+      <path d="M8.5 14h2M13.5 14h2M8.5 17h2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    </symbol>
   </svg>
 
   <!-- PLACEHOLDER: brand name. Replace "Nombre Apellido" everywhere in this file. -->
@@ -50,7 +55,7 @@
         </svg>
         <span class="brand-name">Lic. Nombre Apellido</span>
       </a>
-      <a class="btn btn--small" href="#contacto" aria-label="Solicitar una entrevista">Solicitar entrevista</a>
+      <a class="btn btn--small" href="#agendar" aria-label="Solicitar una entrevista">Solicitar entrevista</a>
     </div>
   </header>
 
@@ -61,7 +66,7 @@
         <h1 id="hero-title">Un espacio para hablar de aquello que te pasa.</h1>
         <p class="lead">A veces, poner en palabras aquello que nos sucede permite comenzar a construir nuevas formas de transitarlo.</p>
         <div class="hero-actions">
-          <a class="btn btn--wide" href="#contacto">Solicitar una entrevista</a>
+          <a class="btn btn--wide" href="#agendar">Solicitar una entrevista</a>
         </div>
         <div class="scroll-cue-wrap">
           <a class="scroll-cue" href="#practica" aria-label="Bajar a La práctica clínica">
@@ -105,7 +110,30 @@
         <!-- PLACEHOLDER: bio text and credentials -->
         <p>Licenciado en Psicología por la Universidad de Buenos Aires. Un espacio de escucha y trabajo orientado a la singularidad de cada sujeto.</p>
         <div class="section-actions">
-          <a class="btn btn--wide" href="#contacto">Consultar disponibilidad</a>
+          <a class="btn btn--wide" href="#agendar">Consultar disponibilidad</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Agendar / Calendly slot -->
+    <section id="agendar" class="section section--divided reveal" aria-labelledby="agendar-title">
+      <div class="container">
+        <h2 id="agendar-title">Agendar una entrevista</h2>
+        <p>Elegí el día y el horario que te resulten más cómodos.</p>
+        <!-- PLACEHOLDER: replace the booking link with your real Calendly URL (or swap
+             the panel content for Calendly's inline widget; see offline notes). -->
+        <div class="booking-panel">
+          <div class="booking-inner">
+            <span class="booking-icon" aria-hidden="true">
+              <svg class="icon" focusable="false"><use href="#i-calendar"></use></svg>
+            </span>
+            <h3 class="booking-title">Reservá tu horario online</h3>
+            <p class="booking-copy">Elegí directamente el día y la hora de tu primera entrevista en la agenda.</p>
+            <a class="btn btn--wide" href="https://calendly.com/ejemplo/entrevista" target="_blank" rel="noopener noreferrer">
+              Reservar horario<span class="sr-only"> (se abre Calendly en una pestaña nueva)</span>
+            </a>
+            <p class="booking-note">Se abre Calendly en una pestaña nueva.</p>
+          </div>
         </div>
       </div>
     </section>
@@ -113,8 +141,8 @@
     <!-- Contacto -->
     <section id="contacto" class="section section--divided reveal" aria-labelledby="contacto-title">
       <div class="container">
-        <h2 id="contacto-title">Contacto</h2>
-        <p>Escribime y coordinamos una primera entrevista. Respondo dentro de las 24&nbsp;horas hábiles.</p>
+        <h2 id="contacto-title">¿Preferís escribirme?</h2>
+        <p>También podés contactarme directamente. Respondo dentro de las 24&nbsp;horas hábiles.</p>
         <!-- PLACEHOLDER: all contact details below are examples. Replace the numbers, address and links. -->
         <ul class="contact-list" role="list">
           <li>
