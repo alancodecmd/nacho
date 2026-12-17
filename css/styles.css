@@ -410,12 +410,10 @@ a {
 
 /* 08b. Booking / Calendly slot ------------------------------------------- */
 .booking-panel {
-  /* Reserved height keeps the layout stable when the real widget is dropped in.
-     Raise --booking-min-h to ~700px when using Calendly's inline embed. */
-  --booking-min-h: clamp(21rem, 18rem + 10vw, 30rem);
+  position: relative;
   display: grid;
   place-items: center;
-  min-height: var(--booking-min-h);
+  min-height: clamp(21rem, 18rem + 10vw, 30rem);
   max-width: 58rem;
   margin-top: var(--space-m);
   padding: var(--space-l) var(--space-m);
@@ -423,6 +421,47 @@ a {
   border-radius: var(--radius-card);
   background: var(--surface);
   text-align: center;
+}
+
+/* Live inline Calendly widget (injected on click by js/main.js) */
+.booking-panel.is-live {
+  display: block;
+  min-height: 0;
+  padding: 0;
+  overflow: hidden;
+  background: var(--white);
+}
+
+.booking-panel .calendly-inline-widget {
+  width: 100%;
+  min-width: 0 !important;
+  height: 700px;
+}
+
+.booking-panel.is-loading::before {
+  content: "Cargando agenda…";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  padding: var(--space-m);
+  background: var(--surface);
+  color: var(--muted);
+  font-weight: 600;
+  text-align: center;
+}
+
+.booking-panel .booking-error {
+  margin-top: var(--space-s);
+  color: #7A2E22;
+  font-size: var(--step--1);
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.booking-panel .booking-error[hidden] {
+  display: none;
 }
 
 .booking-inner {

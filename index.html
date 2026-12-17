@@ -120,19 +120,20 @@
       <div class="container">
         <h2 id="agendar-title">Agendar una entrevista</h2>
         <p>Elegí el día y el horario que te resulten más cómodos.</p>
-        <!-- PLACEHOLDER: replace the booking link with your real Calendly URL (or swap
-             the panel content for Calendly's inline widget; see offline notes). -->
-        <div class="booking-panel">
+        <!-- The Calendly inline widget is loaded only after a click (see js/main.js).
+             Without JS the button opens Calendly in a new tab. -->
+        <div class="booking-panel" data-calendly-url="https://calendly.com/ignacio-pollicino/30min">
           <div class="booking-inner">
             <span class="booking-icon" aria-hidden="true">
               <svg class="icon" focusable="false"><use href="#i-calendar"></use></svg>
             </span>
             <h3 class="booking-title">Reservá tu horario online</h3>
             <p class="booking-copy">Elegí directamente el día y la hora de tu primera entrevista en la agenda.</p>
-            <a class="btn btn--wide" href="https://calendly.com/ejemplo/entrevista" target="_blank" rel="noopener noreferrer">
+            <a class="btn btn--wide" href="https://calendly.com/ignacio-pollicino/30min" target="_blank" rel="noopener noreferrer" data-calendly-trigger>
               Reservar horario<span class="sr-only"> (se abre Calendly en una pestaña nueva)</span>
             </a>
             <p class="booking-note">Se abre Calendly en una pestaña nueva.</p>
+            <p class="booking-error" role="alert" hidden></p>
           </div>
         </div>
       </div>
