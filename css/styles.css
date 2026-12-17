@@ -231,7 +231,9 @@ a {
 .brand {
   display: inline-flex;
   align-items: center;
+  flex: 1 1 auto;
   gap: clamp(0.4rem, 0.3rem + 0.4vw, 0.625rem);
+  min-width: 0;
   min-height: 2.75rem;
   color: var(--ink);
   font-size: clamp(0.8125rem, 0.72rem + 0.55vw, 1.0625rem);
@@ -239,6 +241,40 @@ a {
   letter-spacing: -0.015em;
   line-height: 1.15;
   text-decoration: none;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  flex: none;
+  gap: clamp(0.35rem, 0.25rem + 0.4vw, 0.5rem);
+}
+
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  flex: none;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--ink);
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color var(--dur) var(--ease),
+    border-color var(--dur) var(--ease);
+}
+
+.icon-btn:hover {
+  background: var(--white);
+  border-color: var(--ink);
+}
+
+.icon-btn .icon {
+  width: 1.25rem;
+  height: 1.25rem;
 }
 
 .brand-mark {
@@ -590,15 +626,6 @@ a.contact-item:hover .contact-arrow {
   align-items: center;
   justify-content: space-between;
   gap: var(--space-xs) var(--space-m);
-}
-
-.site-footer a {
-  color: var(--muted);
-  font-weight: 600;
-}
-
-.site-footer a:hover {
-  color: var(--ink);
 }
 
 /* 11. Motion & accessibility ---------------------------------------------- */
