@@ -408,9 +408,10 @@ a {
   line-height: 1.45;
 }
 
-/* 08b. Booking / Calendly slot ------------------------------------------- */
+/* 08b. Booking / Calendly popup trigger ---------------------------------- */
 .booking-panel {
-  position: relative;
+  display: grid;
+  place-items: center;
   max-width: 58rem;
   margin-top: var(--space-m);
   padding: var(--space-l) var(--space-m);
@@ -420,52 +421,54 @@ a {
   text-align: center;
 }
 
-/* Height is reserved from the moment JS initialises until the iframe renders,
-   so loading the widget never shifts the layout. */
-.booking-panel.is-pending,
-.booking-panel.is-live {
-  display: block;
-  min-height: 700px;
-  padding: 0;
-  overflow: hidden;
-  background: var(--white);
-}
-
-.booking-panel.is-pending {
-  background: var(--surface);
-}
-
-.booking-panel .calendly-inline-widget {
+.booking-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   width: 100%;
-  min-width: 0 !important;
-  height: 700px;
+  max-width: 30rem;
 }
 
-.booking-panel.is-loading::before {
-  content: "Cargando agenda…";
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  display: grid;
-  place-items: center;
-  padding: var(--space-m);
-  background: var(--surface);
+.booking-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  margin-bottom: var(--space-s);
+  border-radius: 50%;
+  background: var(--cream);
+  color: var(--green-hover);
+}
+
+.booking-icon .icon {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.booking-title {
+  margin-bottom: var(--space-2xs);
+}
+
+.booking-panel .booking-copy {
+  margin-bottom: var(--space-m);
   color: var(--muted);
-  font-weight: 600;
-  text-align: center;
+  line-height: 1.5;
 }
 
-.booking-panel.is-error {
-  display: grid;
-  place-items: center;
-  min-height: 0;
-  padding: var(--space-l) var(--space-m);
-  background: var(--surface);
+.booking-panel .btn--wide {
+  max-width: 22rem;
+}
+
+.booking-panel .btn[aria-busy="true"] {
+  opacity: 0.82;
+  cursor: progress;
 }
 
 .booking-panel .booking-fallback,
 .booking-panel .booking-error {
-  max-width: 30rem;
+  max-width: 28rem;
+  margin-top: var(--space-s);
   margin-inline: auto;
   color: #7A2E22;
   font-size: var(--step--1);
@@ -475,6 +478,7 @@ a {
 
 .booking-panel .booking-fallback {
   color: var(--muted);
+  font-weight: 500;
 }
 
 .booking-panel .booking-error a,

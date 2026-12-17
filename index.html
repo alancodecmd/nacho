@@ -37,6 +37,11 @@
     <symbol id="i-arrow-up-right" viewBox="0 0 24 24">
       <path d="M8 16 16 8m0 0H9m7 0v7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
     </symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24">
+      <rect x="3.5" y="5.5" width="17" height="15" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/>
+      <path d="M3.5 10h17M8 3.5v4M16 3.5v4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+      <path d="M8.5 14h2M13.5 14h2M8.5 17h2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    </symbol>
   </svg>
 
   <!-- PLACEHOLDER: brand name. Replace "Nombre Apellido" everywhere in this file. -->
@@ -115,14 +120,25 @@
       <div class="container">
         <h2 id="agendar-title">Agendar una entrevista</h2>
         <p>Elegí el día y el horario que te resulten más cómodos.</p>
-        <!-- Calendly inline widget: loaded in place as the section approaches the viewport (js/main.js). -->
+        <!-- Clicking "Reservar horario" opens Calendly as a popup over this page
+             (js/main.js). Without JS the link opens Calendly in the same tab. -->
         <div class="booking-panel" data-calendly-url="https://calendly.com/ignacio-pollicino/30min">
-          <noscript>
-            <p class="booking-fallback">Para reservar un horario, abrí <a href="https://calendly.com/ignacio-pollicino/30min">la agenda de Calendly</a>.</p>
-          </noscript>
-          <p class="booking-error" role="alert" hidden>
-            No se pudo cargar la agenda. <a href="https://calendly.com/ignacio-pollicino/30min">Abrir la agenda de Calendly</a>.
-          </p>
+          <div class="booking-inner">
+            <span class="booking-icon" aria-hidden="true">
+              <svg class="icon" focusable="false"><use href="#i-calendar"></use></svg>
+            </span>
+            <h3 class="booking-title">Reservá tu horario online</h3>
+            <p class="booking-copy">Elegí directamente el día y la hora de tu primera entrevista en la agenda.</p>
+            <a class="btn btn--wide" href="https://calendly.com/ignacio-pollicino/30min" data-calendly-popup>
+              <span data-calendly-label>Reservar horario</span>
+            </a>
+            <noscript>
+              <p class="booking-fallback">Al reservar se abre la agenda de Calendly en esta misma pestaña.</p>
+            </noscript>
+            <p class="booking-error" role="alert" hidden>
+              No se pudo cargar la agenda. <a href="https://calendly.com/ignacio-pollicino/30min">Abrir la agenda de Calendly</a>.
+            </p>
+          </div>
         </div>
       </div>
     </section>

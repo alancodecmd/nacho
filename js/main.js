@@ -41,68 +41,84 @@
   };
   initReveal();
 
-  /* Calendly inline widget: auto-load as the section nears the viewport ---- */
+  /* Calendly popup widget, loaded lazily on first click ------------------- */
   const panel = document.querySelector(".booking-panel[data-calendly-url]");
-  if (!panel) return;
+  const popupLink = panel?.querySelector("[data-calendly-popup]");
+  if (!panel || !popupLink) return;
 
-  const url = panel.dataset.calendlyUrl;
+  const WIDGET_CSS = "https://assets.calendly.com/assets/external/widget.css";
+  const WIDGET_JS = "https://assets.calendly.com/assets/external/widget.js";
+  const url = `${panel.dataset.calendlyUrl}?hide_gdpr_banner=1`;
+  const label = popupLink.querySelector("[data-calendly-label]");
   const errorEl = panel.querySelector(".booking-error");
-  let started = false;
+  const defaultLabel = label ? label.textContent : "";
+  let loading = false;
+  let ready = false;
 
-  const showError = () => {
-    panel.classList.remove("is-pending", "is-loading", "is-live");
-    panel.classList.add("is-error");
-    panel.removeAttribute("aria-busy");
-    const widget = panel.querySelector(".calendly-inline-widget");
-    if (widget) widget.remove();
+  const openPopup = () => {
+    if (!window.Calendly || typeof window.Calendly.initPopupWidget !== "function") {
+      return false;
+    }
+    window.Calendly.initPopupWidget({ url });
+    return true;
+  };
+
+  const setLoading = (state) => {
+    loading = state;
+    if (label) label.textContent = state ? "Cargando agenda…" : defaultLabel;
+    if (state) popupLink.setAttribute("aria-busy", "true");
+    else popupLink.removeAttribute("aria-busy");
+  };
+
+  const fail = () => {
+    setLoading(false);
+    const script = document.querySelector("script[data-calendly-loader]");
+    if (script) script.remove();
+    const css = document.querySelector('link[data-calendly-loader]');
+    if (css) css.remove();
+    ready = false;
     if (errorEl) errorEl.hidden = false;
   };
 
   const loadWidget = () => {
-    if (started) return;
-    started = true;
-
-    const widget = document.createElement("div");
-    widget.className = "calendly-inline-widget";
-    widget.dataset.url = url;
-
-    panel.classList.remove("is-pending");
-    panel.classList.add("is-live", "is-loading");
-    panel.setAttribute("aria-busy", "true");
-    panel.prepend(widget);
+    if (!document.querySelector('link[data-calendly-loader]')) {
+      const css = document.createElement("link");
+      css.rel = "stylesheet";
+      css.href = WIDGET_CSS;
+      css.dataset.calendlyLoader = "true";
+      document.head.append(css);
+    }
 
     const script = document.createElement("script");
-    script.src = "https://assets.calendly.com/assets/external/widget.js";
+    script.src = WIDGET_JS;
     script.async = true;
     script.dataset.calendlyLoader = "true";
     script.addEventListener("load", () => {
-      panel.classList.remove("is-loading");
-      panel.removeAttribute("aria-busy");
+      ready = true;
+      if (!openPopup()) {
+        fail();
+        return;
+      }
+      setLoading(false);
     });
     script.addEventListener("error", () => {
-      script.remove();
-      showError();
+      fail();
     });
     document.head.append(script);
   };
 
-  panel.classList.add("is-pending");
+  popupLink.addEventListener("click", (event) => {
+    if (event.defaultPrevented || loading) {
+      return;
+    }
+    event.preventDefault();
+    if (errorEl) errorEl.hidden = true;
 
-  if (!("IntersectionObserver" in window)) {
+    if (ready && openPopup()) {
+      return;
+    }
+
+    setLoading(true);
     loadWidget();
-    return;
-  }
-
-  const bookingObserver = new IntersectionObserver(
-    (entries, obs) => {
-      for (const entry of entries) {
-        if (entry.isIntersecting) {
-          obs.disconnect();
-          loadWidget();
-        }
-      }
-    },
-    { rootMargin: "300px 0px 300px 0px", threshold: 0 }
-  );
-  bookingObserver.observe(panel);
+  });
 })();
