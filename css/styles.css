@@ -414,9 +414,8 @@ a {
   text-align: center;
 }
 
-/* Height is reserved from JS init until the inline iframe renders, so loading
+/* Height is reserved as soon as the inline iframe starts loading, so loading
    the calendar never shifts the layout. */
-.booking-panel.is-pending,
 .booking-panel.is-live {
   min-height: 700px;
   padding: 0;
@@ -424,16 +423,11 @@ a {
   background: var(--white);
 }
 
-.booking-panel.is-pending {
-  background: var(--surface);
-}
-
 /* Hidden without JS so the <noscript> fallback stays compact. */
 .cal-inline {
   display: none;
 }
 
-.booking-panel.is-pending .cal-inline,
 .booking-panel.is-live .cal-inline {
   display: block;
   width: 100%;

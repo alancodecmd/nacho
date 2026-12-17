@@ -41,7 +41,7 @@
   };
   initReveal();
 
-  /* Cal.com inline calendar: auto-load as the section nears the viewport ---- */
+  /* Cal.com inline calendar: loaded immediately on page entry -------------- */
   const panel = document.querySelector(".booking-panel[data-cal-link]");
   const inlineEl = panel?.querySelector("#my-cal-inline-60min");
   if (!panel || !inlineEl) return;
@@ -90,7 +90,7 @@
   };
 
   const fail = () => {
-    panel.classList.remove("is-pending", "is-loading", "is-live");
+    panel.classList.remove("is-loading", "is-live");
     panel.classList.add("is-error");
     panel.removeAttribute("aria-busy");
     const script = document.querySelector('script[src^="https://app.cal.com/embed/embed.js"]');
@@ -107,7 +107,6 @@
     if (started) return;
     started = true;
 
-    panel.classList.remove("is-pending");
     panel.classList.add("is-live", "is-loading");
     panel.setAttribute("aria-busy", "true");
 
@@ -150,23 +149,5 @@
     });
   };
 
-  panel.classList.add("is-pending");
-
-  if (!("IntersectionObserver" in window)) {
-    initInline();
-    return;
-  }
-
-  const bookingObserver = new IntersectionObserver(
-    (entries, obs) => {
-      for (const entry of entries) {
-        if (entry.isIntersecting) {
-          obs.disconnect();
-          initInline();
-        }
-      }
-    },
-    { rootMargin: "300px 0px 300px 0px", threshold: 0 }
-  );
-  bookingObserver.observe(panel);
+  initInline();
 })();
