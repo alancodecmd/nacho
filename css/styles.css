@@ -405,6 +405,35 @@ a {
   margin-top: var(--space-l);
 }
 
+/* 07b. Sobre mí ----------------------------------------------------------- */
+.about-media {
+  max-width: 22rem;
+  margin: 0 0 var(--space-m);
+  overflow: hidden;
+  border-radius: var(--radius-card);
+  background: var(--surface);
+}
+
+.about-media img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  object-position: 50% 30%;
+}
+
+@media (min-width: 48rem) {
+  .about {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
+    gap: var(--space-l);
+    align-items: center;
+  }
+
+  .about-media {
+    margin-bottom: 0;
+  }
+}
+
 /* 08. Modalities ---------------------------------------------------------- */
 .modalities {
   display: grid;
