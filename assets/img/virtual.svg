@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" role="img" aria-labelledby="title desc">
+  <title id="title">Atención virtual</title>
+  <desc id="desc">Ilustración de un escritorio de madera con una notebook en videollamada, plantas y un cuaderno.</desc>
+
+  <!-- Room -->
+  <rect width="800" height="800" fill="#EDE4D5"/>
+  <rect x="566" y="52" width="170" height="360" rx="6" fill="#FAF5EA" stroke="#DDD0BB" stroke-width="10"/>
+  <path d="M651 52v360M566 232h170" stroke="#DDD0BB" stroke-width="8"/>
+  <path d="M566 52 366 540h170l60-360Z" fill="#FBF7EE" opacity=".55"/>
+  <path d="M540 42c16 0 26 14 26 34v310c0 16-6 26-15 26s-14-10-14-26V84c0-20 0-42 3-42Z" fill="#F8F2E7"/>
+
+  <!-- Background plant -->
+  <g>
+    <path d="M150 448c-44-34-60-86-42-132 38 24 58 78 42 132Z" fill="#7E8F69"/>
+    <path d="M164 444c-8-58 14-110 54-132 10 42-12 96-54 132Z" fill="#93A07B"/>
+    <path d="M156 450c-46-10-80-46-84-92 38 4 72 38 84 92Z" fill="#627253"/>
+    <path d="M170 446c22-34 58-46 92-38-18 28-52 42-92 38Z" fill="#8E9B7A"/>
+    <rect x="112" y="442" width="96" height="26" rx="8" fill="#B48768"/>
+    <path d="M122 468h76l-10 118h-56Z" fill="#C19474"/>
+  </g>
+
+  <!-- Desk -->
+  <rect y="566" width="800" height="16" fill="#D2AB82"/>
+  <rect y="582" width="800" height="218" fill="#C1986E"/>
+  <rect y="582" width="800" height="6" fill="#B58B61"/>
+
+  <!-- Laptop -->
+  <g>
+    <rect x="250" y="176" width="300" height="224" rx="18" fill="#3B3D36"/>
+    <rect x="264" y="190" width="272" height="180" rx="6" fill="#DCE3D1"/>
+    <!-- On-screen call -->
+    <rect x="264" y="190" width="272" height="120" fill="#D2DBC5"/>
+    <path d="M352 310c4-30 22-46 48-46s44 16 48 46Z" fill="#7C8B67"/>
+    <path d="M374 254c0-22 10-36 26-36s26 14 26 36c0 16-10 28-26 28s-26-12-26-28Z" fill="#E6B898"/>
+    <path d="M372 246c2-24 14-38 30-38 18 0 28 14 30 38-10-12-20-18-32-18-12 0-22 6-28 18Z" fill="#6B4F3F"/>
+    <path d="M386 280c6 6 20 6 26 0" fill="none" stroke="#B97F63" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="402" cy="260" r="2.6" fill="#4A3B33"/>
+    <circle cx="410" cy="260" r="2.6" fill="#4A3B33"/>
+    <!-- Call controls strip -->
+    <rect x="264" y="342" width="272" height="28" fill="#C7D1B9"/>
+    <circle cx="322" cy="356" r="6" fill="#F5EFE5"/>
+    <circle cx="400" cy="356" r="6" fill="#8E9B7A"/>
+    <circle cx="478" cy="356" r="6" fill="#D9A48A"/>
+    <!-- Small self-view tile -->
+    <rect x="472" y="202" width="52" height="38" rx="4" fill="#B9C5AA"/>
+    <circle cx="498" cy="218" r="9" fill="#E6B898"/>
+    <path d="M482 236c3-9 9-13 16-13s13 4 16 13Z" fill="#7C8B67"/>
+    <circle cx="400" cy="183" r="2.5" fill="#6E7166"/>
+    <!-- Laptop base -->
+    <path d="M226 400h348l40 54H186Z" fill="#D3CFC4"/>
+    <path d="M186 454h428v6a8 8 0 0 1-8 8H194a8 8 0 0 1-8-8Z" fill="#B9B5A9"/>
+    <rect x="352" y="416" width="96" height="24" rx="5" fill="#BDB9AD"/>
+  </g>
+
+  <!-- Notebook and pen -->
+  <g>
+    <rect x="512" y="574" width="182" height="126" rx="12" transform="rotate(-7 512 574)" fill="#E9DFCC"/>
+    <path d="M540 590l-16 122" stroke="#C9BBA3" stroke-width="5"/>
+    <rect x="566" y="598" width="94" height="8" rx="4" transform="rotate(-7 566 598)" fill="#CBBDA5"/>
+    <rect x="561" y="618" width="64" height="8" rx="4" transform="rotate(-7 561 618)" fill="#CBBDA5"/>
+    <rect x="566" y="716" width="96" height="10" rx="5" transform="rotate(-18 566 716)" fill="#687656"/>
+    <path d="M650 698l18 14-6 8Z" fill="#3B3D36"/>
+  </g>
+
+  <!-- Mug -->
+  <g>
+    <ellipse cx="228" cy="668" rx="54" ry="12" fill="#B58B61" opacity=".55"/>
+    <rect x="194" y="596" width="68" height="72" rx="10" fill="#F5EFE5"/>
+    <ellipse cx="228" cy="598" rx="34" ry="10" fill="#E9DFCC"/>
+    <ellipse cx="228" cy="599" rx="26" ry="6" fill="#6B4B36"/>
+    <path d="M262 612h8a18 18 0 0 1 0 36h-8" fill="none" stroke="#F5EFE5" stroke-width="9"/>
+  </g>
+
+  <!-- Small foreground leaves -->
+  <path d="M44 588c-6-46 10-86 42-108 8 36-8 80-42 108Z" fill="#83906F"/>
+  <path d="M52 592c26-24 60-28 88-14-24 22-56 26-88 14Z" fill="#98A383"/>
+</svg>

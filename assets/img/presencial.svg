@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" role="img" aria-labelledby="title desc">
+  <title id="title">Consultorio presencial</title>
+  <desc id="desc">Ilustración de un consultorio cálido con dos sillones, una mesa ratona y plantas junto a una ventana.</desc>
+
+  <!-- Room -->
+  <rect width="800" height="800" fill="#EDE3D3"/>
+  <rect y="590" width="800" height="210" fill="#D9C6AA"/>
+  <rect y="582" width="800" height="10" fill="#C9B596"/>
+
+  <!-- Window with sheer curtains -->
+  <rect x="78" y="74" width="214" height="424" rx="6" fill="#FBF6EC"/>
+  <rect x="78" y="74" width="214" height="424" rx="6" fill="none" stroke="#DDD0BB" stroke-width="10"/>
+  <path d="M185 74v424M78 286h214" stroke="#DDD0BB" stroke-width="8"/>
+  <path d="M292 74 520 590H360L292 160Z" fill="#FAF4E8" opacity=".55"/>
+  <path d="M60 62c22 0 34 18 34 42v430c0 20-8 34-20 34s-18-14-18-34V118c0-25 0-56 4-56Z" fill="#F8F2E7"/>
+  <path d="M52 120v410M78 120v410" stroke="#E3D8C6" stroke-width="4" stroke-linecap="round"/>
+  <path d="M310 62c-22 0-34 18-34 42v430c0 20 8 34 20 34s18-14 18-34V118c0-25 0-56-4-56Z" fill="#F8F2E7"/>
+  <path d="M318 120v410M292 120v410" stroke="#E3D8C6" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Framed art -->
+  <g>
+    <rect x="540" y="92" width="166" height="206" rx="8" fill="#F7F1E6" stroke="#C8B492" stroke-width="9"/>
+    <rect x="566" y="138" width="76" height="114" rx="38" fill="#D8C5A8"/>
+    <circle cx="660" cy="176" r="26" fill="#C8926E"/>
+    <path d="M644 250c14-34 34-40 48-44-4 30-22 44-48 44Z" fill="#8E9B7A"/>
+  </g>
+
+  <!-- Floor plant -->
+  <g>
+    <path d="M664 470c-36-44-46-102-22-146 34 28 46 84 22 146Z" fill="#7E8F69"/>
+    <path d="M672 470c-6-58 16-112 58-134 8 44-16 98-58 134Z" fill="#93A07B"/>
+    <path d="M668 470c-40-16-66-54-64-98 36 8 64 46 64 98Z" fill="#627253"/>
+    <path d="M669 470c26-34 64-46 100-34-22 30-58 42-100 34Z" fill="#8E9B7A"/>
+    <path d="M670 420v104" stroke="#627253" stroke-width="5" stroke-linecap="round" fill="none"/>
+    <rect x="628" y="500" width="86" height="26" rx="8" fill="#B48768"/>
+    <path d="M636 526h70l-10 84h-50Z" fill="#C19474"/>
+  </g>
+
+  <!-- Rug -->
+  <ellipse cx="400" cy="656" rx="304" ry="82" fill="#E7DBC7"/>
+  <ellipse cx="400" cy="656" rx="246" ry="62" fill="none" stroke="#D4C5AB" stroke-width="4"/>
+
+  <!-- Left armchair -->
+  <g>
+    <ellipse cx="238" cy="652" rx="132" ry="26" fill="#C9B698" opacity=".5"/>
+    <path d="M150 628l10 34h18l-4-34ZM318 628l14 34h18l-10-34Z" fill="#9C7C5B"/>
+    <rect x="126" y="392" width="176" height="204" rx="52" fill="#D6C3A8"/>
+    <rect x="148" y="412" width="132" height="146" rx="38" fill="#E6D8C3"/>
+    <rect x="148" y="512" width="196" height="88" rx="26" fill="#E1D1BA"/>
+    <rect x="300" y="474" width="74" height="118" rx="30" fill="#CBB79B"/>
+    <rect x="112" y="478" width="58" height="114" rx="26" fill="#D2BEA2"/>
+    <rect x="206" y="452" width="82" height="82" rx="18" transform="rotate(-9 206 452)" fill="#98A383"/>
+    <path d="M226 470l40 50M262 468l-38 50" stroke="#83906F" stroke-width="4" stroke-linecap="round" opacity=".7"/>
+  </g>
+
+  <!-- Right armchair -->
+  <g>
+    <ellipse cx="574" cy="652" rx="132" ry="26" fill="#C9B698" opacity=".5"/>
+    <path d="M484 628l14 34h18l-10-34ZM650 628l10 34h18l-4-34Z" fill="#9C7C5B"/>
+    <rect x="498" y="392" width="176" height="204" rx="52" fill="#D6C3A8"/>
+    <rect x="520" y="412" width="132" height="146" rx="38" fill="#E6D8C3"/>
+    <rect x="456" y="512" width="196" height="88" rx="26" fill="#E1D1BA"/>
+    <rect x="426" y="474" width="74" height="118" rx="30" fill="#CBB79B"/>
+    <rect x="630" y="478" width="58" height="114" rx="26" fill="#D2BEA2"/>
+    <rect x="514" y="452" width="82" height="82" rx="18" transform="rotate(9 596 452)" fill="#98A383"/>
+    <path d="M534 470l40 50M570 468l-38 50" stroke="#83906F" stroke-width="4" stroke-linecap="round" opacity=".7"/>
+  </g>
+
+  <!-- Round side table -->
+  <g>
+    <ellipse cx="400" cy="652" rx="58" ry="16" fill="#B08A64"/>
+    <rect x="386" y="560" width="28" height="94" rx="8" fill="#A07D59"/>
+    <ellipse cx="400" cy="552" rx="84" ry="24" fill="#B58F6A"/>
+    <ellipse cx="400" cy="547" rx="84" ry="24" fill="#C29B74"/>
+    <!-- Book and cup -->
+    <rect x="356" y="516" width="66" height="14" rx="4" transform="rotate(-6 356 516)" fill="#8E9B7A"/>
+    <rect x="362" y="508" width="54" height="12" rx="4" transform="rotate(-6 362 508)" fill="#E9DFCC"/>
+    <rect x="424" y="506" width="30" height="34" rx="6" fill="#F5EFE5"/>
+    <path d="M454 514h8a10 10 0 0 1 0 20h-8" fill="none" stroke="#F5EFE5" stroke-width="6"/>
+  </g>
+</svg>

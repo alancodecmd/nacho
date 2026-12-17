@@ -1,0 +1,25 @@
+# OS & editor clutter
+.DS_Store
+Thumbs.db
+Desktop.ini
+*~
+*.swp
+.idea/
+.vscode/
+
+# Dependencies & tooling (not needed for the static site)
+node_modules/
+npm-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Local config & build output
+.env
+.env.*
+dist/
+.cache/
+.wrangler/
+
+# Generated previews / scratch files
+*.local
+tmp/
