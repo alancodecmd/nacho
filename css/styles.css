@@ -1,6 +1,6 @@
 /* ==========================================================================
    Lic. Ignacio Nahuel Pollicino — Psicología
-   Single stylesheet. No build step, no external requests, no web fonts.
+   Single stylesheet. No build step, self-hosted Source Sans 3, no external requests.
 
    01. Design tokens (edit these to re-skin the whole site)
    02. Reset & base
@@ -14,6 +14,15 @@
    10. Footer
    11. Motion & accessibility
    ========================================================================== */
+
+/* 00. Fonts --------------------------------------------------------------- */
+@font-face {
+  font-family: "Source Sans 3";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("../assets/fonts/source-sans-3-latin-var.woff2") format("woff2");
+}
 
 /* 01. Design tokens ------------------------------------------------------- */
 :root {
@@ -30,9 +39,9 @@
   --white: #FFFFFF;
   --focus: #2F4A2A;
 
-  /* Typography: system stack only (0 font bytes, 0 requests) */
-  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue",
-    Arial, "Noto Sans", sans-serif;
+  /* Typography: self-hosted humanist sans with system fallbacks */
+  --font-sans: "Source Sans 3", system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
 
   --step--1: clamp(0.875rem, 0.84rem + 0.16vw, 0.9375rem);
   --step-0: clamp(1.0625rem, 1.01rem + 0.25vw, 1.1875rem);
@@ -41,6 +50,7 @@
   --step-3: clamp(2.25rem, 1.7rem + 2.7vw, 4rem);
 
   /* Fluid spacing */
+  --section-pad: clamp(1.25rem, 4svh, 2.5rem);
   --space-2xs: clamp(0.375rem, 0.34rem + 0.18vw, 0.5rem);
   --space-xs: clamp(0.625rem, 0.58rem + 0.22vw, 0.75rem);
   --space-s: clamp(0.875rem, 0.8rem + 0.35vw, 1.125rem);
@@ -53,7 +63,7 @@
   --radius-btn: 0.625rem;
   --radius-panel: 1rem;
   --container: 68rem;
-  --measure: 40rem;
+  --measure: 38rem;
   --gutter: clamp(1rem, 0.7rem + 2.5vw, 2.5rem);
   --header-h: 4rem;
 
@@ -77,7 +87,6 @@ html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
   scroll-behavior: smooth;
-  scroll-padding-top: calc(var(--header-h) + 1rem);
 }
 
 body {
@@ -87,7 +96,7 @@ body {
   color: var(--ink);
   font-family: var(--font-sans);
   font-size: var(--step-0);
-  line-height: 1.55;
+  line-height: 1.6;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -99,14 +108,14 @@ h2,
 h3 {
   color: var(--ink);
   font-weight: 700;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.01em;
   text-wrap: balance;
 }
 
 h1 {
   font-size: var(--step-3);
   line-height: 1.06;
-  letter-spacing: -0.035em;
+  letter-spacing: -0.02em;
 }
 
 h2 {
@@ -205,7 +214,8 @@ a {
 
 /* 04. Header -------------------------------------------------------------- */
 .site-header {
-  position: sticky;
+  position: fixed;
+  inset-inline: 0;
   top: 0;
   z-index: 20;
   background: color-mix(in srgb, var(--cream) 92%, transparent);
@@ -241,40 +251,6 @@ a {
   letter-spacing: -0.015em;
   line-height: 1.15;
   text-decoration: none;
-}
-
-.header-actions {
-  display: flex;
-  align-items: center;
-  flex: none;
-  gap: clamp(0.35rem, 0.25rem + 0.4vw, 0.5rem);
-}
-
-.icon-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 2.75rem;
-  height: 2.75rem;
-  flex: none;
-  border: 1px solid var(--line-strong);
-  border-radius: 50%;
-  background: var(--surface);
-  color: var(--ink);
-  text-decoration: none;
-  -webkit-tap-highlight-color: transparent;
-  transition: background-color var(--dur) var(--ease),
-    border-color var(--dur) var(--ease);
-}
-
-.icon-btn:hover {
-  background: var(--white);
-  border-color: var(--ink);
-}
-
-.icon-btn .icon {
-  width: 1.25rem;
-  height: 1.25rem;
 }
 
 .brand-mark {
@@ -362,8 +338,71 @@ a {
 }
 
 /* 06. Hero ---------------------------------------------------------------- */
+/* Every main section fills one viewport (minus nothing: the fixed header
+   overlays its top padding). min-height lets tiny screens grow if needed. */
+.hero,
+.section {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding-top: calc(var(--header-h) + var(--section-pad));
+  padding-bottom: var(--section-pad);
+}
+
+/* Warm room illustration behind the hero, washed in cream so the copy stays
+   legible on the left while the room reveals itself toward the right. */
 .hero {
-  padding-block: clamp(2.5rem, 1.8rem + 4vw, 5rem) clamp(2.25rem, 1.8rem + 3vw, 4rem);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background-color: var(--cream);
+}
+
+.hero::before,
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.hero::before {
+  z-index: -2;
+  background: url("../assets/img/decoration-2.webp") center / cover no-repeat;
+}
+
+.hero::after {
+  z-index: -1;
+  background: linear-gradient(
+    90deg,
+    rgba(239, 232, 220, 0.96) 0%,
+    rgba(239, 232, 220, 0.94) 45%,
+    rgba(239, 232, 220, 0.62) 72%,
+    rgba(239, 232, 220, 0.28) 100%
+  );
+}
+
+.hero > .container {
+  position: relative;
+  z-index: 1;
+}
+
+@media (max-width: 48rem) {
+  .hero::before {
+    background-position: 66% center;
+  }
+
+  .hero::after {
+    background: linear-gradient(
+      180deg,
+      rgba(239, 232, 220, 0.55) 0%,
+      rgba(239, 232, 220, 0.93) 24%,
+      rgba(239, 232, 220, 0.93) 72%,
+      rgba(239, 232, 220, 0.5) 100%
+    );
+  }
 }
 
 .hero h1 {
@@ -384,31 +423,19 @@ a {
 }
 
 /* 07. Sections ------------------------------------------------------------ */
-.section {
-  padding-block: clamp(2rem, 1.65rem + 1.8vw, 3.25rem);
-}
-
 .section--divided {
   border-top: 1px solid var(--line);
 }
 
 .section p {
   max-width: var(--measure);
-  line-height: 1.6;
-}
-
-.modalities-heading {
-  margin-top: var(--space-m);
-}
-
-.section-actions {
-  margin-top: var(--space-l);
+  line-height: 1.65;
 }
 
 /* 07b. Sobre mí ----------------------------------------------------------- */
 .about-media {
-  max-width: 22rem;
-  margin: 0 0 var(--space-m);
+  width: 100%;
+  margin: 0 auto var(--space-m);
   overflow: hidden;
   border-radius: var(--radius-card);
   background: var(--surface);
@@ -421,39 +448,163 @@ a {
   object-position: 50% 30%;
 }
 
-@media (min-width: 48rem) {
-  .about {
-    display: grid;
-    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
-    gap: var(--space-l);
-    align-items: center;
+.about-panel {
+  min-width: 0;
+}
+
+.about-tabs-wrap {
+  display: none;
+}
+
+.js .about-tabs-wrap {
+  position: relative;
+  display: block;
+  margin-bottom: var(--space-m);
+  border-bottom: 1px solid var(--line);
+}
+
+.about-tabs {
+  display: none;
+  align-items: center;
+  gap: clamp(0.9rem, 1.8vw, 1.75rem);
+  margin-left: -0.4rem;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+
+.about-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.js .about-tabs {
+  display: flex;
+}
+
+.about-tab {
+  position: relative;
+  flex: none;
+  appearance: none;
+  min-height: 2.75rem;
+  padding: 0.5rem 0.4rem;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-family: inherit;
+  font-size: clamp(0.875rem, 0.82rem + 0.28vw, 0.9375rem);
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: color var(--dur) var(--ease);
+}
+
+.about-tab:hover {
+  color: var(--ink);
+}
+
+.about-tab[aria-selected="true"] {
+  color: var(--ink);
+}
+
+.about-tab::after {
+  content: "";
+  position: absolute;
+  right: 0.4rem;
+  bottom: 0;
+  left: 0.4rem;
+  height: 2px;
+  border-radius: 999px;
+  background: var(--green);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform var(--dur) var(--ease);
+}
+
+.about-tab[aria-selected="true"]::after {
+  transform: scaleX(1);
+}
+
+.about-tab:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: -3px;
+  border-radius: 4px;
+}
+
+.about-tabs-wrap::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 1px;
+  display: none;
+  width: 2.25rem;
+  background: linear-gradient(to right, transparent, var(--cream));
+  pointer-events: none;
+}
+
+@media (max-width: 47.99rem) {
+  .about-tabs {
+    padding-right: 2.25rem;
   }
 
-  .about-media {
-    margin-bottom: 0;
+  .about-tabs-wrap::after {
+    display: block;
   }
+}
+
+.about-tabpanel + .about-tabpanel {
+  margin-top: var(--space-m);
+}
+
+/* Stack the panels in one grid cell so switching tabs never shifts the layout. */
+.js .about-panels {
+  display: grid;
+  margin-top: 0;
+}
+
+.js .about-tabpanel {
+  grid-area: 1 / 1;
+}
+
+.js .about-tabpanel + .about-tabpanel {
+  margin-top: 0;
+}
+
+.js .about-tabpanel:not(.is-active) {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.about-tabpanel > p + p {
+  margin-top: var(--space-s);
 }
 
 /* 08. Modalities ---------------------------------------------------------- */
 .modalities {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(0.875rem, 0.6rem + 1.4vw, 1.75rem);
-  max-width: 58rem;
-  margin-top: var(--space-m);
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-m);
+  margin: 0;
   padding: 0;
   list-style: none;
 }
 
 .modality {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-s);
   min-width: 0;
 }
 
 .modality-media {
-  margin: 0 0 var(--space-s);
+  flex: none;
+  width: clamp(3.5rem, 8svh, 4.5rem);
+  margin: 0;
   aspect-ratio: 1 / 1;
   overflow: hidden;
-  border-radius: var(--radius-card);
+  border-radius: calc(var(--radius-card) * 0.65);
   background: var(--surface);
 }
 
@@ -463,8 +614,15 @@ a {
   object-fit: cover;
 }
 
+.modality-text {
+  min-width: 0;
+}
+
 .modality-title {
-  margin-bottom: 0.2rem;
+  margin-bottom: 0.15rem;
+  font-size: var(--step-1);
+  font-weight: 700;
+  line-height: 1.25;
 }
 
 .modality-meta {
@@ -473,8 +631,37 @@ a {
   line-height: 1.45;
 }
 
+.modality-desc {
+  margin-top: var(--space-xs);
+  line-height: 1.6;
+}
+
+@media (min-width: 48rem) {
+  .about {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr);
+    gap: var(--space-m) var(--space-l);
+    align-items: center;
+  }
+
+  .about-tabs-wrap {
+    grid-column: 1 / -1;
+    margin-bottom: 0;
+  }
+
+  .about-media {
+    grid-column: 1;
+    margin-bottom: 0;
+  }
+
+  .about-panel {
+    grid-column: 2;
+  }
+}
+
 /* 08b. Booking / Cal.com inline calendar --------------------------------- */
 .booking-panel {
+  --booking-h: clamp(20rem, calc(100svh - 18rem), 43.75rem);
   position: relative;
   max-width: 58rem;
   margin-top: var(--space-m);
@@ -488,7 +675,7 @@ a {
 /* Height is reserved as soon as the inline iframe starts loading, so loading
    the calendar never shifts the layout. */
 .booking-panel.is-live {
-  min-height: 700px;
+  min-height: var(--booking-h);
   padding: 0;
   overflow: hidden;
   background: var(--white);
@@ -503,7 +690,7 @@ a {
   display: block;
   width: 100%;
   min-width: 0;
-  height: 700px;
+  height: var(--booking-h);
   overflow: auto;
 }
 
@@ -557,6 +744,19 @@ a {
 }
 
 /* 09. Contact ------------------------------------------------------------- */
+/* Contact shares its screen with the footer; content centers in the space above. */
+.section--contact {
+  justify-content: flex-start;
+  padding-bottom: 0;
+}
+
+.contact-body {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
 .contact-list {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
@@ -655,6 +855,25 @@ a.contact-item:hover .contact-arrow {
   align-items: center;
   justify-content: space-between;
   gap: var(--space-xs) var(--space-m);
+}
+
+.site-footer a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--muted);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.site-footer a:hover {
+  color: var(--ink);
+  text-decoration: underline;
+}
+
+.site-footer .icon {
+  width: 1.125rem;
+  height: 1.125rem;
 }
 
 /* 11. Motion & accessibility ---------------------------------------------- */
