@@ -312,11 +312,17 @@ a {
 }
 
 .btn--small {
+  gap: 0.4rem;
   min-height: 2.75rem;
   padding: 0.55rem clamp(0.65rem, 0.5rem + 0.7vw, 1rem);
   font-size: clamp(0.8125rem, 0.75rem + 0.35vw, 0.9375rem);
   border-radius: 0.5625rem;
   white-space: nowrap;
+}
+
+.btn--small .icon {
+  width: 1rem;
+  height: 1rem;
 }
 
 /* 06. Hero ---------------------------------------------------------------- */
