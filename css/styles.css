@@ -402,10 +402,9 @@ a {
   line-height: 1.45;
 }
 
-/* 08b. Booking / Cal.com popup trigger ----------------------------------- */
+/* 08b. Booking / Cal.com inline calendar --------------------------------- */
 .booking-panel {
-  display: grid;
-  place-items: center;
+  position: relative;
   max-width: 58rem;
   margin-top: var(--space-m);
   padding: var(--space-l) var(--space-m);
@@ -415,54 +414,62 @@ a {
   text-align: center;
 }
 
-.booking-inner {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
+/* Height is reserved from JS init until the inline iframe renders, so loading
+   the calendar never shifts the layout. */
+.booking-panel.is-pending,
+.booking-panel.is-live {
+  min-height: 700px;
+  padding: 0;
+  overflow: hidden;
+  background: var(--white);
+}
+
+.booking-panel.is-pending {
+  background: var(--surface);
+}
+
+/* Hidden without JS so the <noscript> fallback stays compact. */
+.cal-inline {
+  display: none;
+}
+
+.booking-panel.is-pending .cal-inline,
+.booking-panel.is-live .cal-inline {
+  display: block;
   width: 100%;
-  max-width: 30rem;
+  min-width: 0;
+  height: 700px;
+  overflow: auto;
 }
 
-.booking-icon {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 3.5rem;
-  height: 3.5rem;
-  margin-bottom: var(--space-s);
-  border-radius: 50%;
-  background: var(--cream);
-  color: var(--green-hover);
-}
-
-.booking-icon .icon {
-  width: 1.5rem;
-  height: 1.5rem;
-}
-
-.booking-title {
-  margin-bottom: var(--space-2xs);
-}
-
-.booking-panel .booking-copy {
-  margin-bottom: var(--space-m);
+.booking-panel.is-loading::before {
+  content: "Cargando agenda…";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  padding: var(--space-m);
+  background: var(--surface);
   color: var(--muted);
-  line-height: 1.5;
+  font-weight: 600;
+  text-align: center;
 }
 
-.booking-panel .btn--wide {
-  max-width: 22rem;
+.booking-panel.is-error {
+  display: grid;
+  place-items: center;
+  padding: var(--space-l) var(--space-m);
+  background: var(--surface);
 }
 
-.booking-panel .btn[aria-busy="true"] {
-  opacity: 0.82;
-  cursor: progress;
+.booking-panel.is-error .cal-inline {
+  display: none;
 }
 
 .booking-panel .booking-fallback,
 .booking-panel .booking-error {
-  max-width: 28rem;
-  margin-top: var(--space-s);
+  max-width: 30rem;
   margin-inline: auto;
   color: #7A2E22;
   font-size: var(--step--1);

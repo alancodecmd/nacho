@@ -34,11 +34,6 @@
     <symbol id="i-arrow-up-right" viewBox="0 0 24 24">
       <path d="M8 16 16 8m0 0H9m7 0v7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
     </symbol>
-    <symbol id="i-calendar" viewBox="0 0 24 24">
-      <rect x="3.5" y="5.5" width="17" height="15" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/>
-      <path d="M3.5 10h17M8 3.5v4M16 3.5v4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-      <path d="M8.5 14h2M13.5 14h2M8.5 17h2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-    </symbol>
   </svg>
 
   <header class="site-header">
@@ -106,30 +101,21 @@
       </div>
     </section>
 
-    <!-- Agendar / Cal.com popup -->
+    <!-- Agendar / Cal.com inline calendar -->
     <section id="agendar" class="section section--divided reveal" aria-labelledby="agendar-title">
       <div class="container">
         <h2 id="agendar-title">Agendar una entrevista</h2>
         <p>Elegí el día y el horario que te resulten más cómodos.</p>
-        <!-- Clicking "Reservar horario" opens Cal.com as a popup over this page
-             (js/main.js). Without JS the link opens Cal.com in the same tab. -->
+        <!-- Inline Cal.com calendar: loaded as the section nears the viewport (js/main.js).
+             Without JS the fallback link opens Cal.com in the same tab. -->
         <div class="booking-panel" data-cal-link="ignacio-nahuel-pollicino/60min">
-          <div class="booking-inner">
-            <span class="booking-icon" aria-hidden="true">
-              <svg class="icon" focusable="false"><use href="#i-calendar"></use></svg>
-            </span>
-            <h3 class="booking-title">Reservá tu horario online</h3>
-            <p class="booking-copy">Elegí directamente el día y la hora de tu primera entrevista en la agenda.</p>
-            <a class="btn btn--wide" href="https://cal.com/ignacio-nahuel-pollicino/60min" data-cal-popup>
-              <span data-cal-label>Reservar horario</span>
-            </a>
-            <noscript>
-              <p class="booking-fallback">Al reservar se abre la agenda de Cal.com en esta misma pestaña.</p>
-            </noscript>
-            <p class="booking-error" role="alert" hidden>
-              No se pudo cargar la agenda. <a href="https://cal.com/ignacio-nahuel-pollicino/60min">Abrir la agenda de Cal.com</a>.
-            </p>
-          </div>
+          <div id="my-cal-inline-60min" class="cal-inline"></div>
+          <noscript>
+            <p class="booking-fallback">Para reservar un horario, abrí <a href="https://cal.com/ignacio-nahuel-pollicino/60min">la agenda de Cal.com</a>.</p>
+          </noscript>
+          <p class="booking-error" role="alert" hidden>
+            No se pudo cargar la agenda. <a href="https://cal.com/ignacio-nahuel-pollicino/60min">Abrir la agenda de Cal.com</a>.
+          </p>
         </div>
       </div>
     </section>

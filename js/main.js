@@ -41,25 +41,18 @@
   };
   initReveal();
 
-  /* Cal.com popup, loaded lazily on first click ---------------------------- */
+  /* Cal.com inline calendar: auto-load as the section nears the viewport ---- */
   const panel = document.querySelector(".booking-panel[data-cal-link]");
-  const popupLink = panel?.querySelector("[data-cal-popup]");
-  if (!panel || !popupLink) return;
+  const inlineEl = panel?.querySelector("#my-cal-inline-60min");
+  if (!panel || !inlineEl) return;
 
+  const NAMESPACE = "60min";
   const calLink = panel.dataset.calLink;
-  const popupConfig = {
-    layout: "month_view",
-    useSlotsViewOnSmallScreen: "true",
-  };
-  const label = popupLink.querySelector("[data-cal-label]");
   const errorEl = panel.querySelector(".booking-error");
-  const defaultLabel = label ? label.textContent : "";
-  let loading = false;
-  let ready = false;
-  let attempt = 0;
+  let started = false;
 
   // Cal.com's official loader stub. It only queues calls; the remote embed.js
-  // is not requested until the first Cal(...) call below.
+  // is not requested until the first Cal(...) call inside initInline().
   const installCalLoader = () => {
     if (typeof window.Cal === "function") return;
     (function (C, A, L) {
@@ -96,35 +89,10 @@
     })(window, "https://app.cal.com/embed/embed.js", "init");
   };
 
-  const applyUi = () => {
-    window.Cal("ui", {
-      theme: "light",
-      styles: { branding: { brandColor: "#687656" } },
-      layout: "month_view",
-      hideEventTypeDetails: false,
-    });
-  };
-
-  const openPopup = () => {
-    if (typeof window.Cal !== "function") return false;
-    try {
-      window.Cal("modal", { calLink, config: popupConfig });
-      return true;
-    } catch {
-      return false;
-    }
-  };
-
-  const setLoading = (state) => {
-    loading = state;
-    if (label) label.textContent = state ? "Cargando agenda…" : defaultLabel;
-    if (state) popupLink.setAttribute("aria-busy", "true");
-    else popupLink.removeAttribute("aria-busy");
-  };
-
   const fail = () => {
-    attempt += 1;
-    setLoading(false);
+    panel.classList.remove("is-pending", "is-loading", "is-live");
+    panel.classList.add("is-error");
+    panel.removeAttribute("aria-busy");
     const script = document.querySelector('script[src^="https://app.cal.com/embed/embed.js"]');
     if (script) script.remove();
     try {
@@ -132,50 +100,73 @@
     } catch {
       window.Cal = undefined;
     }
-    ready = false;
     if (errorEl) errorEl.hidden = false;
   };
 
-  const loadCal = () => {
-    const id = attempt;
+  const initInline = () => {
+    if (started) return;
+    started = true;
+
+    panel.classList.remove("is-pending");
+    panel.classList.add("is-live", "is-loading");
+    panel.setAttribute("aria-busy", "true");
+
     installCalLoader();
-    window.Cal("init", { origin: "https://app.cal.com" });
+    window.Cal("init", NAMESPACE, { origin: "https://app.cal.com" });
     window.Cal.config = window.Cal.config || {};
     window.Cal.config.forwardQueryParams = true;
 
     const script = document.querySelector('script[src^="https://app.cal.com/embed/embed.js"]');
-    const timeout = window.setTimeout(() => {
-      if (id === attempt && !ready) fail();
-    }, 12000);
+    let settled = false;
+    let timeout = 0;
+    const finish = (ok) => {
+      if (settled) return;
+      settled = true;
+      window.clearTimeout(timeout);
+      if (!ok) {
+        fail();
+        return;
+      }
+      panel.classList.remove("is-loading");
+      panel.removeAttribute("aria-busy");
+    };
 
     if (script) {
-      script.addEventListener("load", () => {
-        window.clearTimeout(timeout);
-        if (id !== attempt) return;
-        ready = true;
-        setLoading(false);
-      });
-      script.addEventListener("error", () => {
-        window.clearTimeout(timeout);
-        if (id === attempt) fail();
-      });
+      script.addEventListener("load", () => finish(true));
+      script.addEventListener("error", () => finish(false));
     }
+    timeout = window.setTimeout(() => finish(false), 12000);
 
-    applyUi();
-    openPopup();
+    window.Cal.ns[NAMESPACE]("inline", {
+      elementOrSelector: "#my-cal-inline-60min",
+      config: { layout: "month_view", useSlotsViewOnSmallScreen: "true" },
+      calLink,
+    });
+    window.Cal.ns[NAMESPACE]("ui", {
+      theme: "light",
+      styles: { branding: { brandColor: "#687656" } },
+      hideEventTypeDetails: false,
+      layout: "month_view",
+    });
   };
 
-  popupLink.addEventListener("click", (event) => {
-    if (event.defaultPrevented || loading) return;
-    event.preventDefault();
-    if (errorEl) errorEl.hidden = true;
+  panel.classList.add("is-pending");
 
-    if (ready) {
-      if (!openPopup()) fail();
-      return;
-    }
+  if (!("IntersectionObserver" in window)) {
+    initInline();
+    return;
+  }
 
-    setLoading(true);
-    loadCal();
-  });
+  const bookingObserver = new IntersectionObserver(
+    (entries, obs) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) {
+          obs.disconnect();
+          initInline();
+        }
+      }
+    },
+    { rootMargin: "300px 0px 300px 0px", threshold: 0 }
+  );
+  bookingObserver.observe(panel);
 })();
