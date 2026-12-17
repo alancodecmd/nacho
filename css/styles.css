@@ -411,9 +411,6 @@ a {
 /* 08b. Booking / Calendly slot ------------------------------------------- */
 .booking-panel {
   position: relative;
-  display: grid;
-  place-items: center;
-  min-height: clamp(21rem, 18rem + 10vw, 30rem);
   max-width: 58rem;
   margin-top: var(--space-m);
   padding: var(--space-l) var(--space-m);
@@ -423,13 +420,19 @@ a {
   text-align: center;
 }
 
-/* Live inline Calendly widget (injected on click by js/main.js) */
+/* Height is reserved from the moment JS initialises until the iframe renders,
+   so loading the widget never shifts the layout. */
+.booking-panel.is-pending,
 .booking-panel.is-live {
   display: block;
-  min-height: 0;
+  min-height: 700px;
   padding: 0;
   overflow: hidden;
   background: var(--white);
+}
+
+.booking-panel.is-pending {
+  background: var(--surface);
 }
 
 .booking-panel .calendly-inline-widget {
@@ -452,61 +455,35 @@ a {
   text-align: center;
 }
 
+.booking-panel.is-error {
+  display: grid;
+  place-items: center;
+  min-height: 0;
+  padding: var(--space-l) var(--space-m);
+  background: var(--surface);
+}
+
+.booking-panel .booking-fallback,
 .booking-panel .booking-error {
-  margin-top: var(--space-s);
+  max-width: 30rem;
+  margin-inline: auto;
   color: #7A2E22;
   font-size: var(--step--1);
   font-weight: 600;
-  line-height: 1.45;
+  line-height: 1.5;
+}
+
+.booking-panel .booking-fallback {
+  color: var(--muted);
+}
+
+.booking-panel .booking-error a,
+.booking-panel .booking-fallback a {
+  color: inherit;
 }
 
 .booking-panel .booking-error[hidden] {
   display: none;
-}
-
-.booking-inner {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  max-width: 30rem;
-}
-
-.booking-icon {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 3.5rem;
-  height: 3.5rem;
-  margin-bottom: var(--space-s);
-  border-radius: 50%;
-  background: var(--cream);
-  color: var(--green-hover);
-}
-
-.booking-icon .icon {
-  width: 1.5rem;
-  height: 1.5rem;
-}
-
-.booking-title {
-  margin-bottom: var(--space-2xs);
-}
-
-.booking-panel .booking-copy {
-  margin-bottom: var(--space-m);
-  color: var(--muted);
-  line-height: 1.5;
-}
-
-.booking-panel .btn--wide {
-  max-width: 22rem;
-}
-
-.booking-note {
-  margin-top: var(--space-s);
-  color: var(--muted);
-  font-size: var(--step--1);
-  line-height: 1.4;
 }
 
 /* 09. Contact ------------------------------------------------------------- */

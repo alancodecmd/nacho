@@ -41,52 +41,35 @@
   };
   initReveal();
 
-  /* Calendly click-to-load ------------------------------------------------ */
+  /* Calendly inline widget: auto-load as the section nears the viewport ---- */
   const panel = document.querySelector(".booking-panel[data-calendly-url]");
-  const trigger = panel?.querySelector("[data-calendly-trigger]");
-  if (!panel || !trigger) return;
+  if (!panel) return;
 
   const url = panel.dataset.calendlyUrl;
-  const placeholder = panel.querySelector(".booking-inner");
   const errorEl = panel.querySelector(".booking-error");
-  let loading = false;
+  let started = false;
 
   const showError = () => {
-    loading = false;
-    panel.classList.remove("is-loading", "is-live");
+    panel.classList.remove("is-pending", "is-loading", "is-live");
+    panel.classList.add("is-error");
     panel.removeAttribute("aria-busy");
-    panel.replaceChildren(placeholder);
-    if (errorEl) {
-      errorEl.textContent =
-        "No se pudo cargar la agenda. Intentá abrirla en una pestaña nueva.";
-      errorEl.hidden = false;
-    }
+    const widget = panel.querySelector(".calendly-inline-widget");
+    if (widget) widget.remove();
+    if (errorEl) errorEl.hidden = false;
   };
 
-  trigger.addEventListener("click", (event) => {
-    if (
-      event.defaultPrevented ||
-      event.button !== 0 ||
-      event.metaKey ||
-      event.ctrlKey ||
-      event.shiftKey ||
-      event.altKey ||
-      loading
-    ) {
-      return;
-    }
-
-    event.preventDefault();
-    loading = true;
-    if (errorEl) errorEl.hidden = true;
+  const loadWidget = () => {
+    if (started) return;
+    started = true;
 
     const widget = document.createElement("div");
     widget.className = "calendly-inline-widget";
     widget.dataset.url = url;
 
-    panel.replaceChildren(widget);
+    panel.classList.remove("is-pending");
     panel.classList.add("is-live", "is-loading");
     panel.setAttribute("aria-busy", "true");
+    panel.prepend(widget);
 
     const script = document.createElement("script");
     script.src = "https://assets.calendly.com/assets/external/widget.js";
@@ -95,12 +78,31 @@
     script.addEventListener("load", () => {
       panel.classList.remove("is-loading");
       panel.removeAttribute("aria-busy");
-      loading = false;
     });
     script.addEventListener("error", () => {
       script.remove();
       showError();
     });
     document.head.append(script);
-  });
+  };
+
+  panel.classList.add("is-pending");
+
+  if (!("IntersectionObserver" in window)) {
+    loadWidget();
+    return;
+  }
+
+  const bookingObserver = new IntersectionObserver(
+    (entries, obs) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) {
+          obs.disconnect();
+          loadWidget();
+        }
+      }
+    },
+    { rootMargin: "300px 0px 300px 0px", threshold: 0 }
+  );
+  bookingObserver.observe(panel);
 })();
