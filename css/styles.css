@@ -596,17 +596,6 @@ a.contact-item:hover .contact-arrow {
 }
 
 /* 11. Motion & accessibility ---------------------------------------------- */
-.has-js .reveal {
-  opacity: 0;
-  transform: translateY(12px);
-  transition: opacity 0.5s var(--ease), transform 0.5s var(--ease);
-}
-
-.has-js .reveal.is-visible {
-  opacity: 1;
-  transform: none;
-}
-
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -618,11 +607,6 @@ a.contact-item:hover .contact-arrow {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
-  }
-
-  .has-js .reveal {
-    opacity: 1;
-    transform: none;
   }
 }
 
