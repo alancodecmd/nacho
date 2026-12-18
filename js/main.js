@@ -7,20 +7,84 @@
   const tabs = Array.from(document.querySelectorAll(".about-tab"));
   if (tabs.length) {
     const strip = tabs[0].parentElement;
+    const wrap = strip?.parentElement;
+    const prevArrow = wrap?.querySelector(".about-tabs-arrow--prev");
+    const nextArrow = wrap?.querySelector(".about-tabs-arrow--next");
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const panelFor = (tab) => document.getElementById(tab.getAttribute("aria-controls"));
-    const revealTab = (tab) => {
-      if (!strip || strip.scrollWidth <= strip.clientWidth) return;
+    const selectedTab = () =>
+      tabs.find((tab) => tab.getAttribute("aria-selected") === "true") || tabs[0];
+
+    const centerTarget = (tab) => {
       const stripRect = strip.getBoundingClientRect();
       const tabRect = tab.getBoundingClientRect();
-      const maxLeft = strip.scrollWidth - strip.clientWidth;
-      const centered =
+      return (
         strip.scrollLeft +
         (tabRect.left - stripRect.left) -
-        (stripRect.width - tabRect.width) / 2;
+        (stripRect.width - tabRect.width) / 2
+      );
+    };
+
+    const isScrollable = () => {
+      if (!strip) return false;
+      const gap = parseFloat(getComputedStyle(strip).columnGap) || 0;
+      const natural =
+        tabs.reduce((sum, tab) => sum + tab.getBoundingClientRect().width, 0) +
+        gap * (tabs.length - 1);
+      return natural > strip.clientWidth + 1;
+    };
+
+    const scrollBounds = () => {
+      const min = Math.max(0, centerTarget(tabs[0]));
+      const max = Math.max(min, centerTarget(tabs[tabs.length - 1]));
+      return { min, max };
+    };
+
+    const updateArrows = () => {
+      if (!strip || !wrap || !prevArrow || !nextArrow) return;
+      const scrollable = isScrollable();
+      wrap.classList.toggle("is-scrollable", scrollable);
+      if (!scrollable) {
+        strip.scrollLeft = 0;
+        prevArrow.disabled = true;
+        nextArrow.disabled = true;
+        return;
+      }
+      const { min, max } = scrollBounds();
+      prevArrow.disabled = strip.scrollLeft <= min + 1;
+      nextArrow.disabled = strip.scrollLeft >= max - 1;
+    };
+
+    const scrollTabs = (direction) => {
+      if (!strip || !wrap?.classList.contains("is-scrollable")) return;
+      const { min, max } = scrollBounds();
+      const amount = Math.max(strip.clientWidth * 0.75, 160);
+      const target = Math.min(max, Math.max(min, strip.scrollLeft + direction * amount));
       strip.scrollTo({
-        left: Math.max(0, Math.min(maxLeft, centered)),
+        left: target,
         behavior: reduceMotion ? "auto" : "smooth",
+      });
+    };
+
+    prevArrow?.addEventListener("click", () => scrollTabs(-1));
+    nextArrow?.addEventListener("click", () => scrollTabs(1));
+    strip?.addEventListener("scroll", updateArrows, { passive: true });
+    window.addEventListener("resize", () => {
+      updateArrows();
+      revealTab(selectedTab(), false);
+    });
+    document.fonts?.ready.then(() => {
+      updateArrows();
+      revealTab(selectedTab(), false);
+    });
+
+    const revealTab = (tab, smooth = true) => {
+      if (!strip || !wrap?.classList.contains("is-scrollable")) return;
+      const maxLeft = strip.scrollWidth - strip.clientWidth;
+      const target = Math.max(0, Math.min(maxLeft, centerTarget(tab)));
+      strip.scrollTo({
+        left: target,
+        behavior: reduceMotion || !smooth ? "auto" : "smooth",
       });
     };
     const activateTab = (tab, moveFocus = false, animate = true) => {
@@ -90,6 +154,8 @@
 
     const initial = tabs.find((tab) => tab.getAttribute("aria-selected") === "true");
     activateTab(initial || tabs[0], false, false);
+    updateArrows();
+    revealTab(selectedTab(), false);
   }
 
   /* Cal.com inline calendar: loaded immediately on page entry -------------- */

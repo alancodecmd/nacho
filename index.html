@@ -60,6 +60,12 @@
         <path d="M6 10c9-2 18-2 27 0" fill="none" opacity="0.6"/>
       </g>
     </symbol>
+    <symbol id="i-chevron-left" viewBox="0 0 24 24">
+      <path d="m14.5 6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-chevron-right" viewBox="0 0 24 24">
+      <path d="m9.5 6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
   </svg>
 
   <header class="site-header">
@@ -96,12 +102,18 @@
     <section id="sobre-mi" class="section" aria-labelledby="sobre-mi-title">
       <div class="container about">
         <div class="about-tabs-wrap">
-          <div class="about-tabs" role="tablist" aria-label="Sobre mí, formación psicoanalítica, formación cognitivo conductual y modalidades de atención">
+          <button class="about-tabs-arrow about-tabs-arrow--prev" type="button" aria-label="Ver secciones anteriores" aria-controls="about-tabs" disabled>
+            <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-chevron-left"></use></svg>
+          </button>
+          <div class="about-tabs" id="about-tabs" role="tablist" aria-label="Sobre mí, psicoanálisis, terapia cognitivo-conductual y modalidades de atención">
             <button class="about-tab" id="tab-sobre-mi" type="button" role="tab" aria-selected="true" aria-controls="panel-sobre-mi">Sobre mí</button>
-            <button class="about-tab" id="tab-formacion" type="button" role="tab" aria-selected="false" aria-controls="panel-formacion" tabindex="-1">Formación psicoanalítica</button>
-            <button class="about-tab" id="tab-cognitivo" type="button" role="tab" aria-selected="false" aria-controls="panel-cognitivo" tabindex="-1">Formación cognitivo conductual</button>
-            <button class="about-tab" id="tab-modalidades" type="button" role="tab" aria-selected="false" aria-controls="panel-modalidades" tabindex="-1">Modalidades de atención</button>
+            <button class="about-tab" id="tab-formacion" type="button" role="tab" aria-selected="false" aria-controls="panel-formacion" tabindex="-1">Psicoanálisis</button>
+            <button class="about-tab" id="tab-cognitivo" type="button" role="tab" aria-selected="false" aria-controls="panel-cognitivo" tabindex="-1">Cognitivo-conductual</button>
+            <button class="about-tab" id="tab-modalidades" type="button" role="tab" aria-selected="false" aria-controls="panel-modalidades" tabindex="-1">Modalidades</button>
           </div>
+          <button class="about-tabs-arrow about-tabs-arrow--next" type="button" aria-label="Ver más secciones" aria-controls="about-tabs" disabled>
+            <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-chevron-right"></use></svg>
+          </button>
         </div>
         <figure class="about-media">
           <div class="photo-wrap">
@@ -230,7 +242,7 @@
 
       <footer class="site-footer">
         <div class="container footer-inner">
-          <p>© <span id="year">2026</span> Lic. Ignacio Nahuel Pollicino (Psicólogo UBA) · MN 91075 · MP 87631</p>
+          <p>© <span id="year">2026</span> · Psicólogo UBA · MN 91075 · MP 87631</p>
           <p>
             <a href="https://www.instagram.com/lic.ignaciopollicino/" target="_blank" rel="noopener noreferrer">
               <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-instagram"></use></svg>
