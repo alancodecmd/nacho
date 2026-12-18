@@ -10,7 +10,8 @@
     const wrap = strip?.parentElement;
     const prevArrow = wrap?.querySelector(".about-tabs-arrow--prev");
     const nextArrow = wrap?.querySelector(".about-tabs-arrow--next");
-    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const reduceMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let reduceMotion = reduceMotionQuery.matches;
     const panelFor = (tab) => document.getElementById(tab.getAttribute("aria-controls"));
     const selectedTab = () =>
       tabs.find((tab) => tab.getAttribute("aria-selected") === "true") || tabs[0];
@@ -150,6 +151,7 @@
 
       if (moveFocus) tab.focus({ preventScroll: true });
       revealTab(tab);
+      scheduleAutoRotate();
     };
 
     tabs.forEach((tab) => tab.addEventListener("click", () => activateTab(tab)));
@@ -286,6 +288,101 @@
 
       panelsRoot.addEventListener("pointerup", (event) => finishDrag(event, false));
       panelsRoot.addEventListener("pointercancel", (event) => finishDrag(event, true));
+    }
+
+    /* Auto-rotate the four sections every 15 seconds ----------------------- */
+    const aboutSection = document.getElementById("sobre-mi");
+    const ROTATE_MS = 15000;
+    let rotateTimer = null;
+    let rotationHovered = false;
+    let rotationKeyFocus = false;
+    let rotationPointerDown = false;
+    let rotationInView = false;
+
+    const canAutoRotate = () =>
+      tabs.length > 1 &&
+      rotationInView &&
+      !reduceMotion &&
+      !rotationHovered &&
+      !rotationKeyFocus &&
+      !rotationPointerDown &&
+      !document.hidden;
+
+    const scheduleAutoRotate = () => {
+      if (rotateTimer !== null) {
+        window.clearTimeout(rotateTimer);
+        rotateTimer = null;
+      }
+      if (!canAutoRotate()) return;
+      rotateTimer = window.setTimeout(() => {
+        rotateTimer = null;
+        const currentIndex = tabs.indexOf(selectedTab());
+        const nextTab = tabs[(currentIndex + 1) % tabs.length];
+        activateTab(nextTab, false, true);
+      }, ROTATE_MS);
+    };
+
+    if (aboutSection) {
+      aboutSection.addEventListener("pointerenter", (event) => {
+        if (event.pointerType === "touch") return;
+        rotationHovered = true;
+        scheduleAutoRotate();
+      });
+      aboutSection.addEventListener("pointerleave", (event) => {
+        if (event.pointerType === "touch") return;
+        rotationHovered = false;
+        scheduleAutoRotate();
+      });
+
+      aboutSection.addEventListener("pointerdown", () => {
+        rotationPointerDown = true;
+        scheduleAutoRotate();
+      });
+      const releasePointer = () => {
+        if (!rotationPointerDown) return;
+        rotationPointerDown = false;
+        scheduleAutoRotate();
+      };
+      window.addEventListener("pointerup", releasePointer);
+      window.addEventListener("pointercancel", releasePointer);
+
+      aboutSection.addEventListener("focusin", (event) => {
+        let keyboardFocus = true;
+        try {
+          keyboardFocus = event.target.matches(":focus-visible");
+        } catch {
+          /* :focus-visible unsupported: treat focus as keyboard focus */
+        }
+        if (!keyboardFocus) return;
+        rotationKeyFocus = true;
+        scheduleAutoRotate();
+      });
+      aboutSection.addEventListener("focusout", (event) => {
+        if (!rotationKeyFocus || aboutSection.contains(event.relatedTarget)) return;
+        rotationKeyFocus = false;
+        scheduleAutoRotate();
+      });
+
+      document.addEventListener("visibilitychange", scheduleAutoRotate);
+      reduceMotionQuery.addEventListener?.("change", (event) => {
+        reduceMotion = event.matches;
+        scheduleAutoRotate();
+      });
+
+      if ("IntersectionObserver" in window) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            rotationInView = entries[0]?.isIntersecting ?? false;
+            scheduleAutoRotate();
+          },
+          { threshold: 0.2 }
+        );
+        observer.observe(aboutSection);
+      } else {
+        rotationInView = true;
+      }
+    } else {
+      rotationInView = true;
     }
 
     const initial = tabs.find((tab) => tab.getAttribute("aria-selected") === "true");
