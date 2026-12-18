@@ -1638,7 +1638,7 @@ a.contact-item:focus-visible .contact-arrow {
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: var(--space-xs) var(--space-m);
+  gap: 0.3rem var(--space-m);
 }
 
 .footer-credit-link {
