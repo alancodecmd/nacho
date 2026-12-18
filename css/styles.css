@@ -555,14 +555,11 @@ a {
   margin-top: var(--space-m);
 }
 
-/* Stack the panels in one grid cell so switching tabs never shifts the layout. */
+/* Only the active panel is in flow, so shorter panels don't reserve the
+   tallest panel's height below their content. */
 .js .about-panels {
-  display: grid;
+  display: block;
   margin-top: 0;
-}
-
-.js .about-tabpanel {
-  grid-area: 1 / 1;
 }
 
 .js .about-tabpanel + .about-tabpanel {
@@ -570,8 +567,7 @@ a {
 }
 
 .js .about-tabpanel:not(.is-active) {
-  visibility: hidden;
-  pointer-events: none;
+  display: none;
 }
 
 .about-tabpanel > p + p {
