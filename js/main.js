@@ -152,6 +152,123 @@
       activateTab(tabs[next], true);
     });
 
+    /* Swipe/drag the text panel horizontally between tabs below 1024px ---- */
+    const panelsRoot = document.querySelector(".about-panels");
+    const smallViewport = window.matchMedia("(max-width: 63.99rem)");
+    if (panelsRoot && smallViewport) {
+      let drag = null;
+      let suppressClickUntil = 0;
+      const SWIPE_SLOP = 8;
+      const SWIPE_THRESHOLD = 50;
+
+      const clearDragStyles = (panel) => {
+        panel.classList.remove("is-dragging", "is-snapping");
+        panel.style.transform = "";
+      };
+
+      const snapBack = (panel) => {
+        if (reduceMotion) {
+          clearDragStyles(panel);
+          return;
+        }
+        panel.classList.add("is-snapping");
+        requestAnimationFrame(() => {
+          panel.style.transform = "";
+          window.setTimeout(() => panel.classList.remove("is-dragging", "is-snapping"), 220);
+        });
+      };
+
+      panelsRoot.addEventListener("click", (event) => {
+        if (performance.now() < suppressClickUntil) {
+          event.preventDefault();
+          event.stopPropagation();
+        }
+      }, true);
+
+      panelsRoot.addEventListener("pointerdown", (event) => {
+        if (!smallViewport.matches || drag) return;
+        if (event.pointerType === "mouse" && event.button !== 0) return;
+        if (event.target.closest("a, button, input, textarea, select, label")) return;
+        const panel = panelsRoot.querySelector(".about-tabpanel.is-active");
+        if (!panel) return;
+        drag = {
+          id: event.pointerId,
+          panel,
+          startX: event.clientX,
+          startY: event.clientY,
+          startTime: performance.now(),
+          horizontal: false,
+          moved: false,
+        };
+      });
+
+      panelsRoot.addEventListener("pointermove", (event) => {
+        if (!drag || event.pointerId !== drag.id) return;
+        const dx = event.clientX - drag.startX;
+        const dy = event.clientY - drag.startY;
+        if (!drag.horizontal) {
+          if (Math.abs(dx) < SWIPE_SLOP && Math.abs(dy) < SWIPE_SLOP) return;
+          if (Math.abs(dy) >= Math.abs(dx)) {
+            drag = null;
+            return;
+          }
+          drag.horizontal = true;
+          drag.panel.classList.add("is-dragging");
+          try {
+            panelsRoot.setPointerCapture(event.pointerId);
+          } catch {
+            /* synthetic or cancelled pointer */
+          }
+        }
+        event.preventDefault();
+        drag.moved = true;
+        const currentIndex = tabs.indexOf(selectedTab());
+        const atEdge =
+          (currentIndex === 0 && dx > 0) ||
+          (currentIndex === tabs.length - 1 && dx < 0);
+        const resistance = atEdge ? 0.14 : 0.35;
+        const offset = Math.max(-40, Math.min(40, dx * resistance));
+        if (!reduceMotion) {
+          drag.panel.style.transform = `translate3d(${offset}px, 0, 0)`;
+        }
+      });
+
+      const finishDrag = (event, cancelled) => {
+        if (!drag || event.pointerId !== drag.id) return;
+        const state = drag;
+        drag = null;
+        if (!state.horizontal) return;
+
+        const dx = event.clientX - state.startX;
+        const elapsed = Math.max(1, performance.now() - state.startTime);
+        const velocity = Math.abs(dx) / elapsed;
+        if (state.moved) suppressClickUntil = performance.now() + 320;
+
+        if (cancelled) {
+          snapBack(state.panel);
+          return;
+        }
+
+        const shouldSwitch =
+          Math.abs(dx) >= SWIPE_THRESHOLD ||
+          (Math.abs(dx) >= 24 && velocity > 0.45);
+        const currentIndex = tabs.indexOf(selectedTab());
+        const direction = dx < 0 ? 1 : -1;
+        const nextTab = shouldSwitch ? tabs[currentIndex + direction] : null;
+
+        if (nextTab) {
+          clearDragStyles(state.panel);
+          state.panel.style.transform = "";
+          activateTab(nextTab, false, true);
+        } else {
+          snapBack(state.panel);
+        }
+      };
+
+      panelsRoot.addEventListener("pointerup", (event) => finishDrag(event, false));
+      panelsRoot.addEventListener("pointercancel", (event) => finishDrag(event, true));
+    }
+
     const initial = tabs.find((tab) => tab.getAttribute("aria-selected") === "true");
     activateTab(initial || tabs[0], false, false);
     updateArrows();

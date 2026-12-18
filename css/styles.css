@@ -824,6 +824,10 @@ a {
 }
 
 @media (max-width: 63.99rem) {
+  .js .about-panels {
+    touch-action: pan-y;
+  }
+
   .js .about-tabs-wrap.is-scrollable {
     display: grid;
     grid-template-columns: auto minmax(0, 1fr) auto;
@@ -888,6 +892,14 @@ a {
 .about-panels {
   position: relative;
   z-index: 1;
+}
+
+.about-tabpanel.is-dragging {
+  user-select: none;
+}
+
+.about-tabpanel.is-snapping {
+  transition: transform 180ms var(--ease);
 }
 
 .js .about-panels {
