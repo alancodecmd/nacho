@@ -38,6 +38,7 @@
   --line-strong: #B5AA96;
   --white: #FFFFFF;
   --focus: #2F4A2A;
+  --frame-ink: #4F5D40;
 
   /* Typography: self-hosted humanist sans with system fallbacks */
   --font-sans: "Source Sans 3", system-ui, -apple-system, "Segoe UI", Roboto,
@@ -494,7 +495,90 @@ a {
 }
 
 .about-panel {
+  position: relative;
   min-width: 0;
+  padding: clamp(1.5rem, 3.2vw, 2.75rem);
+}
+
+/* Corner-parentheses frame around the text panel */
+.panel-frame {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  color: var(--frame-ink);
+  pointer-events: none;
+}
+
+.panel-frame__corner {
+  position: absolute;
+  width: 1.8rem;
+  height: 1.8rem;
+  border: 0 solid color-mix(in srgb, var(--frame-ink) 68%, transparent);
+}
+
+.panel-frame__corner--tl {
+  top: 0;
+  left: 0;
+  border-top-width: 1.4px;
+  border-left-width: 1.4px;
+  border-top-left-radius: 0.55rem;
+}
+
+.panel-frame__corner--tr {
+  top: 0;
+  right: 0;
+  border-top-width: 1.4px;
+  border-right-width: 1.4px;
+  border-top-right-radius: 0.55rem;
+}
+
+.panel-frame__corner--bl {
+  bottom: 0;
+  left: 0;
+  border-bottom-width: 1.4px;
+  border-left-width: 1.4px;
+  border-bottom-left-radius: 0.55rem;
+}
+
+.panel-frame__corner--br {
+  bottom: 0;
+  right: 0;
+  border-bottom-width: 1.4px;
+  border-right-width: 1.4px;
+  border-bottom-right-radius: 0.55rem;
+}
+
+.panel-frame__leaf {
+  position: absolute;
+  width: 1.05rem;
+  height: auto;
+  aspect-ratio: 40 / 20;
+  overflow: visible;
+  opacity: 0.5;
+}
+
+.panel-frame__leaf--c1 {
+  top: 0.1rem;
+  left: 1.9rem;
+  transform: rotate(8deg);
+}
+
+.panel-frame__leaf--c2 {
+  top: 0.1rem;
+  right: 1.9rem;
+  transform: rotate(172deg);
+}
+
+.panel-frame__leaf--c3 {
+  bottom: 0.1rem;
+  left: 1.9rem;
+  transform: rotate(-172deg);
+}
+
+.panel-frame__leaf--c4 {
+  bottom: 0.1rem;
+  right: 1.9rem;
+  transform: rotate(-8deg);
 }
 
 .about-tabs-wrap {
@@ -605,6 +689,11 @@ a {
 
 /* Only the active panel is in flow, so shorter panels don't reserve the
    tallest panel's height below their content. */
+.about-panels {
+  position: relative;
+  z-index: 1;
+}
+
 .js .about-panels {
   display: block;
   margin-top: 0;
