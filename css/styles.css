@@ -255,6 +255,21 @@ a {
   text-decoration: none;
 }
 
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  min-width: 0;
+}
+
+.brand-creds {
+  color: var(--muted);
+  font-size: clamp(0.5625rem, 0.53rem + 0.18vw, 0.6875rem);
+  font-weight: 600;
+  letter-spacing: 0.015em;
+  line-height: 1.25;
+}
+
 .brand-mark {
   width: clamp(1.5rem, 1.3rem + 0.8vw, 1.875rem);
   height: auto;
@@ -276,6 +291,11 @@ a {
     gap: 0.35rem;
     font-size: 0.75rem;
     line-height: 1.14;
+  }
+
+  .brand-creds {
+    font-size: 0.5625rem;
+    line-height: 1.2;
   }
 
   .brand-mark {
