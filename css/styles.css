@@ -1225,6 +1225,136 @@ a {
   }
 }
 
+/* 07d. Closing backdrop: booking, contact and footer ---------------------- */
+.closing-band {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--cream);
+}
+
+.closing-band::before,
+.closing-band::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* Three staggered washes using the illustration's own palette (peach,
+   terracotta, sage, warm blush), breathing slowly behind the artwork. */
+.closing-band__glow {
+  position: absolute;
+  inset: 0;
+  z-index: -3;
+  pointer-events: none;
+}
+
+.closing-band__wash {
+  position: absolute;
+  width: clamp(24rem, 58vw, 48rem);
+  aspect-ratio: 1.1;
+  opacity: 0.7;
+  pointer-events: none;
+  animation: closing-wash-breathe 16s ease-in-out infinite;
+}
+
+.closing-band__wash--peach {
+  --dx: -1rem;
+  --dy: 1.25rem;
+  top: -8%;
+  right: -6%;
+  background: radial-gradient(
+    closest-side,
+    rgba(238, 192, 176, 0.9) 0%,
+    rgba(217, 166, 153, 0.72) 40%,
+    rgba(238, 192, 176, 0) 78%
+  );
+  transform-origin: 65% 40%;
+  animation-duration: 14s;
+  animation-delay: -2s;
+}
+
+.closing-band__wash--sage {
+  --dx: 1.25rem;
+  --dy: -0.75rem;
+  top: 30%;
+  right: 2%;
+  width: clamp(26rem, 62vw, 52rem);
+  background: radial-gradient(
+    closest-side,
+    rgba(199, 211, 192, 0.9) 0%,
+    rgba(169, 185, 163, 0.72) 42%,
+    rgba(199, 211, 192, 0) 78%
+  );
+  transform-origin: 55% 50%;
+  animation-duration: 18s;
+  animation-delay: -7s;
+}
+
+.closing-band__wash--blush {
+  --dx: -1.5rem;
+  --dy: -0.5rem;
+  bottom: -12%;
+  right: -8%;
+  width: clamp(24rem, 56vw, 46rem);
+  background: radial-gradient(
+    closest-side,
+    rgba(234, 218, 203, 0.92) 0%,
+    rgba(217, 166, 153, 0.68) 45%,
+    rgba(234, 218, 203, 0) 80%
+  );
+  transform-origin: 60% 60%;
+  animation-duration: 22s;
+  animation-delay: -12s;
+}
+
+@keyframes closing-wash-breathe {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: translate3d(0, 0, 0) scale(0.92);
+  }
+
+  50% {
+    opacity: 1;
+    transform: translate3d(var(--dx, -1.5rem), var(--dy, 1rem), 0)
+      scale(1.06);
+  }
+}
+
+/* Illustration softened behind a cream veil; the same treatment applies at
+   every viewport size so the art never competes with the content. */
+.closing-band::before {
+  z-index: -2;
+  inset: -1.5rem;
+  background: url("../assets/img/botanical-conversation.svg") no-repeat 72%
+    center / cover;
+  filter: blur(2.25px) saturate(1.15);
+  opacity: 0.75;
+}
+
+.closing-band::after {
+  z-index: -1;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(239, 232, 220, 0.74) 0%,
+      rgba(239, 232, 220, 0.18) 12%,
+      rgba(239, 232, 220, 0.22) 55%,
+      rgba(239, 232, 220, 0.3) 82%,
+      rgba(239, 232, 220, 0.76) 100%
+    ),
+    linear-gradient(
+      100deg,
+      rgba(239, 232, 220, 0.85) 0%,
+      rgba(239, 232, 220, 0.82) 32%,
+      rgba(239, 232, 220, 0.55) 58%,
+      rgba(239, 232, 220, 0.12) 82%,
+      rgba(239, 232, 220, 0.04) 100%
+    );
+}
+
 /* 08b. Booking / Cal.com inline calendar --------------------------------- */
 .booking-panel {
   --booking-h: clamp(20rem, calc(100svh - 18rem), 43.75rem);
@@ -1638,6 +1768,12 @@ a.contact-item:focus-visible .contact-arrow {
   .footer-credit-link::after {
     animation: none;
     opacity: 0;
+  }
+
+  .closing-band__wash {
+    animation: none;
+    opacity: 0.78;
+    transform: none;
   }
 
   a.contact-item .contact-arrow {

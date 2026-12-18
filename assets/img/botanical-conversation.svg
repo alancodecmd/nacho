@@ -1,0 +1,167 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1152 864" width="1152" height="864" xmlns:c2pa="http://c2pa.org/manifest">
+  <defs>
+    <filter id="soft" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="1.2"/>
+    </filter>
+    <!-- leaf pointing up, base at origin -->
+    <g id="leaf">
+      <path d="M0,0 C7,-10 7,-26 0,-40 C-7,-26 -7,-10 0,0Z"/>
+      <path d="M0,-2 L0,-30" fill="none" stroke-width="1"/>
+    </g>
+    <!-- round eucalyptus leaf -->
+    <g id="round">
+      <path d="M0,0 C14,-4 18,-22 0,-28 C-18,-22 -14,-4 0,0Z"/>
+      <path d="M0,-2 L0,-20" fill="none" stroke-width="1"/>
+    </g>
+    <!-- narrow fern leaf -->
+    <g id="fern">
+      <path d="M0,0 C4,-8 4,-20 0,-32 C-4,-20 -4,-8 0,0Z"/>
+    </g>
+  </defs>
+
+  <style>
+    .line { fill:none; stroke:#6b5a50; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+    .thin { fill:none; stroke:#d4a597; stroke-width:1.3; stroke-linecap:round; }
+    .dots { fill:none; stroke:#d4a597; stroke-width:1.5; stroke-linecap:round; stroke-dasharray:1 6; }
+    .g { fill:#a9b9a3; stroke:#6b5a50; stroke-width:1.3; stroke-linejoin:round; }
+    .p { fill:#d9a699; stroke:#6b5a50; stroke-width:1.3; stroke-linejoin:round; }
+    .o { fill:#f5efe2; stroke:#6b5a50; stroke-width:1.3; stroke-linejoin:round; }
+    .stem { fill:none; stroke:#6b5a50; stroke-width:1.6; stroke-linecap:round; }
+  </style>
+
+  <!-- watercolor blobs -->
+  <g filter="url(#soft)">
+    <path d="M885,160 C890,125 940,112 985,128 C1030,145 1040,195 1005,215 C975,232 930,225 905,205 C890,195 884,180 885,160Z" fill="#eadacb" opacity=".85"/>
+    <path d="M685,440 C688,408 730,395 765,408 C800,425 808,470 780,495 C755,515 715,510 698,490 C688,478 684,460 685,440Z" fill="#e8bdb0" opacity=".8"/>
+    <path d="M598,625 C600,588 640,562 690,565 C735,570 750,600 735,630 C715,660 680,680 645,672 C615,665 596,648 598,625Z" fill="#c9d4c3" opacity=".85"/>
+    <path d="M905,590 C905,545 935,500 975,478 C1015,462 1050,490 1052,535 C1052,585 1020,630 975,642 C935,650 905,625 905,590Z" fill="#ead9cc" opacity=".8"/>
+    <path d="M478,770 C478,725 505,700 548,702 C600,706 665,740 680,790 C690,830 660,860 600,864 C530,868 478,830 478,770Z" fill="#e9d6c9" opacity=".85"/>
+    <path d="M808,760 C810,720 850,690 905,695 C960,700 985,750 975,800 C965,845 925,860 880,850 C835,840 806,805 808,760Z" fill="#ecdccf" opacity=".85"/>
+    <ellipse cx="942" cy="655" rx="20" ry="16" fill="#bfcdb9" opacity=".85"/>
+    <ellipse cx="938" cy="741" rx="15" ry="17" fill="#e8c4b8" opacity=".8"/>
+  </g>
+
+  <!-- speech bubbles -->
+  <!-- green bubble -->
+  <path d="M722,275 C720,225 765,198 825,198 C885,198 915,235 908,285 C900,335 855,355 800,352 C780,350 765,346 752,352 C747,356 742,362 738,368 C742,352 742,345 735,335 C726,320 722,300 722,275Z" fill="#c7d3c0" opacity=".9"/>
+  <path class="line" d="M740,365 C743,350 742,343 735,333 C722,315 712,285 722,255 C735,215 785,197 835,200 C890,205 915,240 908,285 C900,332 850,352 795,350 C775,350 762,347 750,354 C745,357 742,361 740,365Z"/>
+  <!-- peach bubble -->
+  <path d="M832,320 C838,280 880,262 935,268 C990,275 1020,315 1008,365 C998,400 975,415 972,425 L986,430 C975,426 965,420 958,412 C920,415 870,400 845,370 C835,358 830,340 832,320Z" fill="#eec0b0" opacity=".9"/>
+  <path class="line" d="M980,425 C968,418 958,411 952,408 C905,410 862,392 842,362 C825,335 835,290 880,270 C930,258 990,270 1012,315 C1025,365 1000,400 980,425Z"/>
+  <!-- bubble overlap arc -->
+  <path class="line" d="M880,270 C905,285 910,320 880,345 C860,355 840,352 825,348" opacity=".0"/>
+  <!-- leaves inside bubbles -->
+  <path class="stem" d="M733,296 C742,300 752,310 765,322"/>
+  <use href="#leaf" class="g" transform="translate(745,305) rotate(-25) scale(.55)"/>
+  <use href="#leaf" class="o" transform="translate(752,312) rotate(40) scale(.5)"/>
+  <use href="#leaf" class="o" transform="translate(740,296) rotate(-60) scale(.45)"/>
+  <use href="#leaf" class="o" transform="translate(760,320) rotate(35) scale(.5)"/>
+  <path class="stem" d="M938,388 C952,380 968,365 982,348"/>
+  <use href="#leaf" class="o" transform="translate(955,376) rotate(-30) scale(.55)"/>
+  <use href="#leaf" class="o" transform="translate(964,368) rotate(35) scale(.55)"/>
+  <use href="#leaf" class="o" transform="translate(972,358) rotate(-40) scale(.5)"/>
+  <use href="#leaf" class="o" transform="translate(981,348) rotate(40) scale(.5)"/>
+
+  <!-- motion arcs -->
+  <path class="thin" d="M772,142 C810,135 855,145 880,165"/>
+  <path class="thin" d="M778,153 C810,148 845,155 865,170"/>
+  <path class="dots" d="M662,232 C652,250 645,270 650,290"/>
+  <path class="thin" d="M1065,290 C1075,320 1070,350 1055,378"/>
+  <path class="thin" d="M1052,300 C1060,325 1055,350 1042,370"/>
+  <path class="dots" d="M925,455 C945,462 960,470 975,482"/>
+
+  <!-- flowing ribbons -->
+  <path class="line" d="M790,388 C812,382 828,392 835,410 C850,440 895,462 880,520 C865,580 770,590 715,615 C680,632 655,660 640,690"/>
+  <path class="thin" d="M815,405 C850,440 893,470 878,535 C865,585 785,610 735,645"/>
+  <path class="line" d="M822,393 C815,420 850,440 905,458 C950,472 972,520 960,572 C945,625 830,650 802,710 C790,745 800,790 835,825 C850,842 868,848 888,850"/>
+  <path class="thin" d="M968,500 C972,540 962,585 932,610 C905,632 840,670 812,715"/>
+  <path class="dots" d="M920,600 C905,620 880,630 865,640"/>
+
+  <!-- top-left sprig -->
+  <path class="stem" d="M682,262 C679,215 698,185 738,160"/>
+  <use href="#leaf" class="g" transform="translate(686,235) rotate(-35) scale(.6)"/>
+  <use href="#leaf" class="g" transform="translate(688,215) rotate(40) scale(.6)"/>
+  <use href="#leaf" class="g" transform="translate(695,197) rotate(-35) scale(.55)"/>
+  <use href="#leaf" class="g" transform="translate(707,181) rotate(45) scale(.55)"/>
+  <use href="#leaf" class="g" transform="translate(720,172) rotate(-25) scale(.5)"/>
+  <use href="#leaf" class="g" transform="translate(738,160) rotate(60) scale(.5)"/>
+  <use href="#leaf" class="g" transform="translate(738,160) rotate(5) scale(.45)"/>
+
+  <!-- top-right eucalyptus sprig -->
+  <path class="stem" d="M1038,318 C1030,270 990,225 935,190"/>
+  <use href="#round" class="g" transform="translate(1030,285) rotate(30) scale(.95)"/>
+  <use href="#round" class="g" transform="translate(1016,250) rotate(-55) scale(.9)"/>
+  <use href="#round" class="g" transform="translate(1028,250) rotate(50) scale(.85)"/>
+  <use href="#round" class="g" transform="translate(995,235) rotate(-60) scale(.9)"/>
+  <use href="#round" class="g" transform="translate(975,215) rotate(-70) scale(.85)"/>
+  <use href="#round" class="g" transform="translate(955,205) rotate(-85) scale(.9)"/>
+  <use href="#round" class="p" transform="translate(982,198) rotate(5) scale(.85)"/>
+  <use href="#round" class="g" transform="translate(935,190) rotate(-75) scale(.8)"/>
+
+  <!-- left mid sprig (pink + green) -->
+  <path class="stem" d="M672,292 C660,340 690,400 768,447"/>
+  <path class="stem" d="M642,368 C690,385 725,410 755,435"/>
+  <use href="#leaf" class="p" transform="translate(668,310) rotate(-10) scale(.75)"/>
+  <use href="#leaf" class="g" transform="translate(664,340) rotate(25) scale(.8)"/>
+  <use href="#leaf" class="p" transform="translate(665,345) rotate(-45) scale(.7)"/>
+  <use href="#leaf" class="g" transform="translate(690,385) rotate(10) scale(.85)"/>
+  <use href="#leaf" class="o" transform="translate(670,380) rotate(-80) scale(.8)"/>
+  <use href="#leaf" class="o" transform="translate(700,412) rotate(-85) scale(.85)"/>
+  <use href="#leaf" class="g" transform="translate(722,420) rotate(30) scale(.8)"/>
+  <use href="#leaf" class="p" transform="translate(735,430) rotate(-20) scale(.7)"/>
+
+  <!-- berry sprig -->
+  <path class="stem" d="M792,480 C800,510 790,545 812,578"/>
+  <use href="#leaf" class="g" transform="translate(796,505) rotate(-40) scale(.35)"/>
+  <circle class="g" cx="789" cy="480" r="4"/>
+  <circle class="g" cx="806" cy="490" r="4"/>
+  <circle class="g" cx="798" cy="502" r="4"/>
+  <circle class="g" cx="824" cy="512" r="4"/>
+  <circle class="g" cx="812" cy="525" r="4"/>
+  <circle class="g" cx="826" cy="540" r="4"/>
+  <circle class="p" cx="797" cy="562" r="4"/>
+  <circle class="p" cx="816" cy="571" r="4"/>
+
+  <!-- right big sprig -->
+  <path class="stem" d="M975,590 C1000,570 1030,520 1070,482"/>
+  <use href="#leaf" class="g" transform="translate(986,585) rotate(-5) scale(1.1)"/>
+  <use href="#leaf" class="g" transform="translate(995,560) rotate(-20) scale(.95)"/>
+  <use href="#leaf" class="g" transform="translate(1000,570) rotate(80) scale(.9)"/>
+  <use href="#leaf" class="g" transform="translate(1012,545) rotate(-30) scale(.95)"/>
+  <use href="#leaf" class="g" transform="translate(1022,530) rotate(70) scale(1)"/>
+  <use href="#leaf" class="g" transform="translate(1040,508) rotate(20) scale(1.1)"/>
+  <use href="#leaf" class="o" transform="translate(1055,495) rotate(65) scale(1)"/>
+  <use href="#leaf" class="g" transform="translate(1038,470) rotate(5) scale(.8)"/>
+
+  <!-- lower left sprig with branch -->
+  <path class="stem" d="M628,830 C625,770 610,720 640,670 C665,640 690,610 705,580"/>
+  <path class="stem" d="M660,640 C690,610 720,570 750,548"/>
+  <use href="#leaf" class="g" transform="translate(630,665) rotate(5) scale(1.4)"/>
+  <use href="#leaf" class="p" transform="translate(618,690) rotate(-35) scale(1.0)"/>
+  <use href="#leaf" class="g" transform="translate(630,705) rotate(60) scale(1.1)"/>
+  <use href="#leaf" class="g" transform="translate(600,720) rotate(-50) scale(1.1)"/>
+  <use href="#leaf" class="p" transform="translate(632,735) rotate(50) scale(1.15)"/>
+  <use href="#leaf" class="g" transform="translate(615,775) rotate(-45) scale(1.0)"/>
+  <use href="#leaf" class="p" transform="translate(630,790) rotate(40) scale(.95)"/>
+  <use href="#leaf" class="p" transform="translate(575,802) rotate(-80) scale(.85)"/>
+  <use href="#leaf" class="g" transform="translate(682,610) rotate(-5) scale(.9)"/>
+  <use href="#leaf" class="g" transform="translate(672,625) rotate(-70) scale(.8)"/>
+  <use href="#leaf" class="g" transform="translate(700,590) rotate(10) scale(.9)"/>
+  <use href="#leaf" class="g" transform="translate(700,590) rotate(75) scale(.8)"/>
+  <use href="#leaf" class="g" transform="translate(722,570) rotate(75) scale(.85)"/>
+  <use href="#leaf" class="g" transform="translate(745,550) rotate(40) scale(.95)"/>
+  <use href="#leaf" class="g" transform="translate(750,548) rotate(75) scale(.85)"/>
+  <use href="#leaf" class="g" transform="translate(712,562) rotate(-10) scale(.85)"/>
+
+  <!-- bottom fern -->
+  <path class="stem" d="M892,815 C885,770 878,720 880,672"/>
+  <use href="#fern" class="g" transform="translate(880,676) rotate(0) scale(1.1)"/>
+  <use href="#fern" class="g" transform="translate(881,705) rotate(-30) scale(1)"/>
+  <use href="#fern" class="g" transform="translate(881,705) rotate(30) scale(1)"/>
+  <use href="#fern" class="g" transform="translate(883,735) rotate(-45) scale(1)"/>
+  <use href="#fern" class="g" transform="translate(883,735) rotate(40) scale(1)"/>
+  <use href="#fern" class="g" transform="translate(886,765) rotate(-55) scale(.95)"/>
+  <use href="#fern" class="g" transform="translate(886,765) rotate(50) scale(.95)"/>
+  <use href="#fern" class="p" transform="translate(889,795) rotate(-65) scale(.9)"/>
+  <use href="#fern" class="g" transform="translate(889,795) rotate(60) scale(.9)"/>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYToxZmVlMWUwMy05ZWE2LTQ3YmMtODRjNy0zZTc1NmZkZTY4MTEAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaFno2F9swE8wJWHb36OPGsQAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDo4ZjdhZmI4ZC00NGRhLTQyZjUtOWI1YS0wMWQ4ZTlmMmRlMzhscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNo4Qlq7TTLt7N9Xy22bFJR4gAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFgguZEyb5xeLqcswqlFayBZ0RQMuaZRcexHE/+TNroThNikZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaMTSM/T116wPa5XCNJpjEkYAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIHHF/D10S7/a5DoXzpFvoO+UYoI2KywGYCL5sSbNTPglZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GSznZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjFmZWUxZTAzLTllYTYtNDdiYy04NGM3LTNlNzU2ZmRlNjgxMS9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjk4N2Y4MDdjLTI0YTQtNDQzNS05NzZjLWJmMDE3ZmNkMTVkNXJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCC5kTJvnF4upyzCqUVrIFnRFAy5plFx7EcT/5M2uhOE2KJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggjaxbIsjwBu/JuBawA8m/igLlUTMfq9xz0ZEZ/x+wYSmiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFgg4RT6E9k1aQR8wgAw/gweKdLlVUeeGwMfP1CJa4fshsF0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQMW0ZRtkSRLdr9qXh7T+qrUeHfdnS4/+ghYXCse8y83ZgY64Tpia/Q0EHVlQAnwuzalaTcrSUbrti6Bq4cMXZNk=</c2pa:manifest></metadata></svg>

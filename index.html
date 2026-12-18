@@ -203,98 +203,106 @@
       </div>
     </section>
 
-    <!-- Agendar / Cal.com inline calendar -->
-    <section id="agendar" class="section section--divided" aria-labelledby="agendar-title">
-      <div class="container">
-        <h2 id="agendar-title">Agendar una entrevista</h2>
-        <p>Elegí el día y el horario que te resulten más cómodos.</p>
-        <!-- Inline Cal.com calendar: loaded as the section nears the viewport (js/main.js).
-             Without JS the fallback link opens Cal.com in the same tab. -->
-        <div class="booking-panel" data-cal-link="ignacio-nahuel-pollicino/60min">
-          <div id="my-cal-inline-60min" class="cal-inline"></div>
-          <noscript>
-            <p class="booking-fallback">Para reservar un horario, abrí <a href="https://cal.com/ignacio-nahuel-pollicino/60min">la agenda de Cal.com</a>.</p>
-          </noscript>
-          <p class="booking-error" role="alert" hidden>
-            No se pudo cargar la agenda. <a href="https://cal.com/ignacio-nahuel-pollicino/60min">Abrir la agenda de Cal.com</a>.
-          </p>
-        </div>
+    <!-- Continuous botanical backdrop behind booking, contact and footer -->
+    <div class="closing-band">
+      <div class="closing-band__glow" aria-hidden="true">
+        <span class="closing-band__wash closing-band__wash--peach"></span>
+        <span class="closing-band__wash closing-band__wash--sage"></span>
+        <span class="closing-band__wash closing-band__wash--blush"></span>
       </div>
-    </section>
-
-    <!-- Contacto -->
-    <section id="contacto" class="section section--divided section--contact" aria-labelledby="contacto-title">
-      <div class="container contact-body">
-        <h2 id="contacto-title">¿Preferís escribirme?</h2>
-        <p>También podés contactarme directamente.</p>
-        <ul class="contact-list" role="list">
-          <li>
-            <a class="contact-item" href="https://wa.me/5491158534956" target="_blank" rel="noopener noreferrer">
-              <span class="contact-icon" aria-hidden="true">
-                <svg class="icon" focusable="false"><use href="#i-chat"></use></svg>
-              </span>
-              <span class="contact-text">
-                <span class="contact-label">WhatsApp</span>
-                <span class="contact-value">+54 9 11 5853-4956<span class="sr-only"> (se abre en una pestaña nueva)</span></span>
-              </span>
-              <svg class="icon contact-arrow" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"></use></svg>
-            </a>
-          </li>
-          <li>
-            <a class="contact-item" href="mailto:ignacio.pollicino@gmail.com">
-              <span class="contact-icon" aria-hidden="true">
-                <svg class="icon" focusable="false"><use href="#i-mail"></use></svg>
-              </span>
-              <span class="contact-text">
-                <span class="contact-label">Email</span>
-                <span class="contact-value">ignacio.pollicino<wbr>@gmail.com</span>
-              </span>
-              <svg class="icon contact-arrow" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"></use></svg>
-            </a>
-          </li>
-          <li>
-            <a class="contact-item" href="https://www.instagram.com/lic.ignaciopollicino/" target="_blank" rel="noopener noreferrer">
-              <span class="contact-icon" aria-hidden="true">
-                <svg class="icon" focusable="false"><use href="#i-instagram"></use></svg>
-              </span>
-              <span class="contact-text">
-                <span class="contact-label">Instagram</span>
-                <span class="contact-value">@lic.ignaciopollicino<span class="sr-only"> (se abre en una pestaña nueva)</span></span>
-              </span>
-              <svg class="icon contact-arrow" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"></use></svg>
-            </a>
-          </li>
-          <li>
-            <div class="contact-item contact-item--static">
-              <span class="contact-icon" aria-hidden="true">
-                <svg class="icon" focusable="false"><use href="#i-pin"></use></svg>
-              </span>
-              <span class="contact-text">
-                <span class="contact-label">Consultorio</span>
-                <span class="contact-value">25 de Mayo 257, 3°D, Morón</span>
-              </span>
-            </div>
-          </li>
-        </ul>
-      </div>
-
-      <footer class="site-footer">
-        <div class="container footer-inner">
-          <p>© <span id="year">2026</span> · Todos los derechos reservados.</p>
-          <p class="footer-credit">
-            <a class="footer-credit-link" href="https://alan-alija.pages.dev/" target="_blank" rel="noopener noreferrer" title="Abrir el portfolio de Alan Alija">
-              <span class="footer-credit-text">
-                <span>Desarrollo</span>
-                <span class="footer-credit-dot" aria-hidden="true">·</span>
-                <span class="footer-credit-name">Alan Alija</span>
-              </span>
-              <img src="assets/img/alan-alija-logo-mark.png" alt="" width="24" height="24" loading="lazy" decoding="async">
-              <span class="sr-only"> (se abre en una pestaña nueva)</span>
-            </a>
-          </p>
+      <!-- Agendar / Cal.com inline calendar -->
+      <section id="agendar" class="section section--divided" aria-labelledby="agendar-title">
+        <div class="container">
+          <h2 id="agendar-title">Agendar una entrevista</h2>
+          <p>Elegí el día y el horario que te resulten más cómodos.</p>
+          <!-- Inline Cal.com calendar: loaded as the section nears the viewport (js/main.js).
+               Without JS the fallback link opens Cal.com in the same tab. -->
+          <div class="booking-panel" data-cal-link="ignacio-nahuel-pollicino/60min">
+            <div id="my-cal-inline-60min" class="cal-inline"></div>
+            <noscript>
+              <p class="booking-fallback">Para reservar un horario, abrí <a href="https://cal.com/ignacio-nahuel-pollicino/60min">la agenda de Cal.com</a>.</p>
+            </noscript>
+            <p class="booking-error" role="alert" hidden>
+              No se pudo cargar la agenda. <a href="https://cal.com/ignacio-nahuel-pollicino/60min">Abrir la agenda de Cal.com</a>.
+            </p>
+          </div>
         </div>
-      </footer>
-    </section>
+      </section>
+
+      <!-- Contacto -->
+      <section id="contacto" class="section section--divided section--contact" aria-labelledby="contacto-title">
+        <div class="container contact-body">
+          <h2 id="contacto-title">¿Preferís escribirme?</h2>
+          <p>También podés contactarme directamente.</p>
+          <ul class="contact-list" role="list">
+            <li>
+              <a class="contact-item" href="https://wa.me/5491158534956" target="_blank" rel="noopener noreferrer">
+                <span class="contact-icon" aria-hidden="true">
+                  <svg class="icon" focusable="false"><use href="#i-chat"></use></svg>
+                </span>
+                <span class="contact-text">
+                  <span class="contact-label">WhatsApp</span>
+                  <span class="contact-value">+54 9 11 5853-4956<span class="sr-only"> (se abre en una pestaña nueva)</span></span>
+                </span>
+                <svg class="icon contact-arrow" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"></use></svg>
+              </a>
+            </li>
+            <li>
+              <a class="contact-item" href="mailto:ignacio.pollicino@gmail.com">
+                <span class="contact-icon" aria-hidden="true">
+                  <svg class="icon" focusable="false"><use href="#i-mail"></use></svg>
+                </span>
+                <span class="contact-text">
+                  <span class="contact-label">Email</span>
+                  <span class="contact-value">ignacio.pollicino<wbr>@gmail.com</span>
+                </span>
+                <svg class="icon contact-arrow" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"></use></svg>
+              </a>
+            </li>
+            <li>
+              <a class="contact-item" href="https://www.instagram.com/lic.ignaciopollicino/" target="_blank" rel="noopener noreferrer">
+                <span class="contact-icon" aria-hidden="true">
+                  <svg class="icon" focusable="false"><use href="#i-instagram"></use></svg>
+                </span>
+                <span class="contact-text">
+                  <span class="contact-label">Instagram</span>
+                  <span class="contact-value">@lic.ignaciopollicino<span class="sr-only"> (se abre en una pestaña nueva)</span></span>
+                </span>
+                <svg class="icon contact-arrow" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"></use></svg>
+              </a>
+            </li>
+            <li>
+              <div class="contact-item contact-item--static">
+                <span class="contact-icon" aria-hidden="true">
+                  <svg class="icon" focusable="false"><use href="#i-pin"></use></svg>
+                </span>
+                <span class="contact-text">
+                  <span class="contact-label">Consultorio</span>
+                  <span class="contact-value">25 de Mayo 257, 3°D, Morón</span>
+                </span>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <footer class="site-footer">
+          <div class="container footer-inner">
+            <p>© <span id="year">2026</span> · Todos los derechos reservados.</p>
+            <p class="footer-credit">
+              <a class="footer-credit-link" href="https://alan-alija.pages.dev/" target="_blank" rel="noopener noreferrer" title="Abrir el portfolio de Alan Alija">
+                <span class="footer-credit-text">
+                  <span>Desarrollo</span>
+                  <span class="footer-credit-dot" aria-hidden="true">·</span>
+                  <span class="footer-credit-name">Alan Alija</span>
+                </span>
+                <img src="assets/img/alan-alija-logo-mark.png" alt="" width="24" height="24" loading="lazy" decoding="async">
+                <span class="sr-only"> (se abre en una pestaña nueva)</span>
+              </a>
+            </p>
+          </div>
+        </footer>
+      </section>
+    </div>
   </main>
 </body>
 </html>
