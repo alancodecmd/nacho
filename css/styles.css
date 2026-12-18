@@ -50,7 +50,7 @@
   --step-3: clamp(2.25rem, 1.7rem + 2.7vw, 4rem);
 
   /* Fluid spacing */
-  --section-pad: clamp(1.25rem, 4svh, 2.5rem);
+  --section-pad: clamp(1.25rem, 3svh, 2rem);
   --space-2xs: clamp(0.375rem, 0.34rem + 0.18vw, 0.5rem);
   --space-xs: clamp(0.625rem, 0.58rem + 0.22vw, 0.75rem);
   --space-s: clamp(0.875rem, 0.8rem + 0.35vw, 1.125rem);
@@ -87,6 +87,7 @@ html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
   scroll-behavior: smooth;
+  scroll-padding-top: var(--header-h);
 }
 
 body {
@@ -338,17 +339,12 @@ a {
 }
 
 /* 06. Hero ---------------------------------------------------------------- */
-/* Every main section fills one viewport (minus nothing: the fixed header
-   overlays its top padding). min-height lets tiny screens grow if needed. */
+/* Sections hug their content with compact vertical padding. */
 .hero,
 .section {
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  min-height: 100vh;
-  min-height: 100svh;
-  padding-top: calc(var(--header-h) + var(--section-pad));
-  padding-bottom: var(--section-pad);
+  padding-block: var(--section-pad);
 }
 
 /* Warm room illustration behind the hero, washed in cream so the copy stays
@@ -357,6 +353,7 @@ a {
   position: relative;
   isolation: isolate;
   overflow: hidden;
+  padding-top: calc(var(--header-h) + var(--section-pad));
   background-color: var(--cream);
 }
 
