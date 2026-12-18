@@ -87,7 +87,7 @@
         behavior: reduceMotion || !smooth ? "auto" : "smooth",
       });
     };
-    const activateTab = (tab, moveFocus = false, animate = true) => {
+    const activateTab = (tab, moveFocus = false, animate = true, swipe = null) => {
       const nextPanel = panelFor(tab);
       const prevPanel = document.querySelector(".about-tabpanel.is-active");
 
@@ -108,9 +108,23 @@
       if (animate && !reduceMotion && prevPanel && nextPanel && prevPanel !== nextPanel) {
         prevPanel.classList.remove("is-active");
         prevPanel.inert = true;
+        prevPanel.style.removeProperty("--leave-x");
+        prevPanel.style.removeProperty("--leave-extra");
+        nextPanel.style.removeProperty("--enter-x");
+
+        if (swipe && typeof swipe.offset === "number") {
+          const swipeDirection =
+            typeof swipe.direction === "number" ? swipe.direction : swipe.offset < 0 ? -1 : 1;
+          prevPanel.style.setProperty("--leave-x", `${swipe.offset}px`);
+          prevPanel.style.setProperty("--leave-extra", `${swipeDirection * 28}px`);
+          nextPanel.style.setProperty("--enter-x", `${-swipeDirection * 28}px`);
+        }
+
         prevPanel.classList.add("is-leaving");
         const clearOut = () => {
           prevPanel.classList.remove("is-leaving");
+          prevPanel.style.removeProperty("--leave-x");
+          prevPanel.style.removeProperty("--leave-extra");
           prevPanel.removeEventListener("animationend", onOutEnd);
         };
         const onOutEnd = (event) => {
@@ -124,6 +138,7 @@
         nextPanel.classList.add("is-entering");
         const clearIn = () => {
           nextPanel.classList.remove("is-entering");
+          nextPanel.style.removeProperty("--enter-x");
           nextPanel.removeEventListener("animationend", onInEnd);
         };
         const onInEnd = (event) => {
@@ -197,6 +212,7 @@
           startX: event.clientX,
           startY: event.clientY,
           startTime: performance.now(),
+          offset: 0,
           horizontal: false,
           moved: false,
         };
@@ -228,6 +244,7 @@
           (currentIndex === tabs.length - 1 && dx < 0);
         const resistance = atEdge ? 0.14 : 0.35;
         const offset = Math.max(-40, Math.min(40, dx * resistance));
+        drag.offset = offset;
         if (!reduceMotion) {
           drag.panel.style.transform = `translate3d(${offset}px, 0, 0)`;
         }
@@ -257,9 +274,11 @@
         const nextTab = shouldSwitch ? tabs[currentIndex + direction] : null;
 
         if (nextTab) {
+          const offset = state.offset;
+          const swipeDirection = dx < 0 ? -1 : 1;
           clearDragStyles(state.panel);
           state.panel.style.transform = "";
-          activateTab(nextTab, false, true);
+          activateTab(nextTab, false, true, { offset, direction: swipeDirection });
         } else {
           snapBack(state.panel);
         }

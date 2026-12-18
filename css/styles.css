@@ -942,12 +942,12 @@ a {
   from {
     opacity: 0;
     filter: blur(6px);
-    transform: translateY(8px);
+    transform: translate3d(var(--enter-x, 0px), 8px, 0);
   }
   to {
     opacity: 1;
     filter: blur(0);
-    transform: none;
+    transform: translate3d(0, 0, 0);
   }
 }
 
@@ -955,12 +955,16 @@ a {
   from {
     opacity: 1;
     filter: blur(0);
-    transform: none;
+    transform: translate3d(var(--leave-x, 0px), 0, 0);
   }
   to {
     opacity: 0;
     filter: blur(6px);
-    transform: translateY(-6px);
+    transform: translate3d(
+      calc(var(--leave-x, 0px) + var(--leave-extra, 0px)),
+      -6px,
+      0
+    );
   }
 }
 
