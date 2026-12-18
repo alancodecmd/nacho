@@ -294,6 +294,24 @@
     revealTab(selectedTab(), false);
   }
 
+  /* Contact cards: match every card to the widest one (Email) -------------- */
+  const contactList = document.querySelector(".contact-list");
+  if (contactList) {
+    const contactItems = Array.from(contactList.querySelectorAll(".contact-item"));
+    const equalizeContactCards = () => {
+      contactList.style.removeProperty("--contact-card-w");
+      const maxWidth = Math.max(
+        ...contactItems.map((item) => item.getBoundingClientRect().width)
+      );
+      if (maxWidth > 0) {
+        contactList.style.setProperty("--contact-card-w", `${Math.ceil(maxWidth + 0.5)}px`);
+      }
+    };
+    equalizeContactCards();
+    window.addEventListener("resize", equalizeContactCards);
+    document.fonts?.ready.then(equalizeContactCards);
+  }
+
   /* Cal.com inline calendar: loaded immediately on page entry -------------- */
   const panel = document.querySelector(".booking-panel[data-cal-link]");
   const inlineEl = panel?.querySelector("#my-cal-inline-60min");
