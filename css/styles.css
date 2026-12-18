@@ -430,6 +430,54 @@ a {
 }
 
 /* 07b. Sobre mí ----------------------------------------------------------- */
+/* Faint rotating halo across the whole Sobre mí section, behind tabs,
+   portrait and text. Clipped by the section box. */
+.section--about {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.section--about > .about {
+  position: relative;
+  z-index: 1;
+}
+
+.section-halo {
+  position: absolute;
+  inset: -35%;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.section-halo .ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 0deg,
+    rgba(104, 118, 86, 0) 0deg,
+    rgba(104, 118, 86, 0.32) 70deg,
+    rgba(200, 146, 110, 0.26) 155deg,
+    rgba(104, 118, 86, 0) 240deg,
+    rgba(216, 190, 154, 0.24) 305deg,
+    rgba(104, 118, 86, 0) 360deg
+  );
+  -webkit-mask-image: radial-gradient(closest-side, transparent 12%, #000 46%, transparent 86%);
+  mask-image: radial-gradient(closest-side, transparent 12%, #000 46%, transparent 86%);
+  animation: section-halo-spin 70s linear infinite;
+}
+
+@keyframes section-halo-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
 .about-media {
   width: 100%;
   margin: 0 auto var(--space-m);
@@ -883,6 +931,10 @@ a.contact-item:hover .contact-arrow {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+
+  .section-halo .ring {
+    animation: none;
   }
 }
 
