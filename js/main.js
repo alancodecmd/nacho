@@ -23,7 +23,14 @@
         behavior: reduceMotion ? "auto" : "smooth",
       });
     };
-    const activateTab = (tab, moveFocus = false) => {
+    const activateTab = (tab, moveFocus = false, animate = true) => {
+      const nextPanel = panelFor(tab);
+      const prevPanel = document.querySelector(".about-tabpanel.is-active");
+
+      document
+        .querySelectorAll(".about-tabpanel.is-leaving, .about-tabpanel.is-entering")
+        .forEach((panel) => panel.classList.remove("is-leaving", "is-entering"));
+
       tabs.forEach((item) => {
         const selected = item === tab;
         item.setAttribute("aria-selected", String(selected));
@@ -33,6 +40,35 @@
         panel.classList.toggle("is-active", selected);
         panel.inert = !selected;
       });
+
+      if (animate && !reduceMotion && prevPanel && nextPanel && prevPanel !== nextPanel) {
+        prevPanel.classList.remove("is-active");
+        prevPanel.inert = true;
+        prevPanel.classList.add("is-leaving");
+        const clearOut = () => {
+          prevPanel.classList.remove("is-leaving");
+          prevPanel.removeEventListener("animationend", onOutEnd);
+        };
+        const onOutEnd = (event) => {
+          if (event.target === prevPanel) clearOut();
+        };
+        prevPanel.addEventListener("animationend", onOutEnd);
+        window.setTimeout(clearOut, 300);
+
+        nextPanel.classList.remove("is-entering");
+        void nextPanel.offsetWidth;
+        nextPanel.classList.add("is-entering");
+        const clearIn = () => {
+          nextPanel.classList.remove("is-entering");
+          nextPanel.removeEventListener("animationend", onInEnd);
+        };
+        const onInEnd = (event) => {
+          if (event.target === nextPanel) clearIn();
+        };
+        nextPanel.addEventListener("animationend", onInEnd);
+        window.setTimeout(clearIn, 440);
+      }
+
       if (moveFocus) tab.focus({ preventScroll: true });
       revealTab(tab);
     };
@@ -53,7 +89,7 @@
     });
 
     const initial = tabs.find((tab) => tab.getAttribute("aria-selected") === "true");
-    activateTab(initial || tabs[0]);
+    activateTab(initial || tabs[0], false, false);
   }
 
   /* Cal.com inline calendar: loaded immediately on page entry -------------- */

@@ -373,13 +373,21 @@ a {
 
 .hero::after {
   z-index: -1;
-  background: linear-gradient(
-    90deg,
-    rgba(239, 232, 220, 0.96) 0%,
-    rgba(239, 232, 220, 0.94) 45%,
-    rgba(239, 232, 220, 0.62) 72%,
-    rgba(239, 232, 220, 0.28) 100%
-  );
+  background:
+    linear-gradient(
+      to bottom,
+      rgba(239, 232, 220, 0) 62%,
+      rgba(239, 232, 220, 0.45) 82%,
+      rgba(239, 232, 220, 0.9) 95%,
+      #EFE8DC 100%
+    ),
+    linear-gradient(
+      90deg,
+      rgba(239, 232, 220, 0.96) 0%,
+      rgba(239, 232, 220, 0.94) 45%,
+      rgba(239, 232, 220, 0.62) 72%,
+      rgba(239, 232, 220, 0.28) 100%
+    );
 }
 
 .hero > .container {
@@ -397,8 +405,9 @@ a {
       180deg,
       rgba(239, 232, 220, 0.55) 0%,
       rgba(239, 232, 220, 0.93) 24%,
-      rgba(239, 232, 220, 0.93) 72%,
-      rgba(239, 232, 220, 0.5) 100%
+      rgba(239, 232, 220, 0.93) 70%,
+      rgba(239, 232, 220, 0.98) 88%,
+      #EFE8DC 100%
     );
   }
 }
@@ -431,67 +440,45 @@ a {
 }
 
 /* 07b. Sobre mí ----------------------------------------------------------- */
-/* Faint rotating halo across the whole Sobre mí section, behind tabs,
-   portrait and text. Clipped by the section box. */
-.section--about {
-  position: relative;
-  overflow: hidden;
-  isolation: isolate;
-}
-
-.section--about > .about {
-  position: relative;
-  z-index: 1;
-}
-
-.section-halo {
-  position: absolute;
-  inset: -35%;
-  z-index: 0;
-  overflow: hidden;
-  pointer-events: none;
-}
-
-.section-halo .ring {
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  background: conic-gradient(
-    from 0deg,
-    rgba(104, 118, 86, 0) 0deg,
-    rgba(104, 118, 86, 0.32) 70deg,
-    rgba(200, 146, 110, 0.26) 155deg,
-    rgba(104, 118, 86, 0) 240deg,
-    rgba(216, 190, 154, 0.24) 305deg,
-    rgba(104, 118, 86, 0) 360deg
-  );
-  -webkit-mask-image: radial-gradient(closest-side, transparent 12%, #000 46%, transparent 86%);
-  mask-image: radial-gradient(closest-side, transparent 12%, #000 46%, transparent 86%);
-  animation: section-halo-spin 70s linear infinite;
-}
-
-@keyframes section-halo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
-}
-
 .about-media {
+  position: relative;
   width: 100%;
   margin: 0 auto var(--space-m);
-  overflow: hidden;
-  border-radius: var(--radius-card);
-  background: var(--surface);
+  min-width: 0;
 }
 
-.about-media img {
+/* Portrait: warm lifted shadow + offset sage/terracotta backing card. */
+.photo-wrap {
+  position: relative;
+  isolation: isolate;
+  border-radius: var(--radius-card);
+  box-shadow:
+    0 22px 44px -18px rgba(51, 53, 47, 0.38),
+    0 6px 14px -6px rgba(51, 53, 47, 0.18);
+}
+
+.photo-wrap img {
+  position: relative;
+  z-index: 2;
+  display: block;
   width: 100%;
+  height: auto;
   aspect-ratio: 1 / 1;
   object-fit: cover;
   object-position: 50% 30%;
+  border-radius: var(--radius-card);
+}
+
+.photo-backing {
+  position: absolute;
+  z-index: 0;
+  top: 10%;
+  right: -8px;
+  bottom: -9px;
+  left: 8%;
+  border-radius: var(--radius-card);
+  background: linear-gradient(135deg, rgba(104, 118, 86, 0.72), rgba(200, 146, 110, 0.62));
+  pointer-events: none;
 }
 
 .about-panel {
@@ -594,16 +581,11 @@ a {
 
 .about-tabs {
   display: none;
+  flex-wrap: wrap;
   align-items: center;
-  gap: clamp(0.9rem, 1.8vw, 1.75rem);
-  margin-left: -0.4rem;
-  overflow-x: auto;
-  overscroll-behavior-x: contain;
-  scrollbar-width: none;
-}
-
-.about-tabs::-webkit-scrollbar {
-  display: none;
+  justify-content: center;
+  column-gap: clamp(1rem, 2.2vw, 2.25rem);
+  row-gap: 0.1rem;
 }
 
 .js .about-tabs {
@@ -615,14 +597,14 @@ a {
   flex: none;
   appearance: none;
   min-height: 2.75rem;
-  padding: 0.5rem 0.4rem;
+  padding: 0.55rem 0.35rem;
   border: 0;
   background: transparent;
   color: var(--muted);
   font-family: inherit;
-  font-size: clamp(0.875rem, 0.82rem + 0.28vw, 0.9375rem);
-  font-weight: 600;
-  line-height: 1.2;
+  font-size: clamp(1rem, 0.94rem + 0.3vw, 1.125rem);
+  font-weight: 700;
+  line-height: 1.15;
   white-space: nowrap;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
@@ -640,10 +622,10 @@ a {
 .about-tab::after {
   content: "";
   position: absolute;
-  right: 0.4rem;
+  right: 0.35rem;
   bottom: 0;
-  left: 0.4rem;
-  height: 2px;
+  left: 0.35rem;
+  height: 2.5px;
   border-radius: 999px;
   background: var(--green);
   transform: scaleX(0);
@@ -659,28 +641,6 @@ a {
   outline: 3px solid var(--focus);
   outline-offset: -3px;
   border-radius: 4px;
-}
-
-.about-tabs-wrap::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  right: 0;
-  bottom: 1px;
-  display: none;
-  width: 2.25rem;
-  background: linear-gradient(to right, transparent, var(--cream));
-  pointer-events: none;
-}
-
-@media (max-width: 47.99rem) {
-  .about-tabs {
-    padding-right: 2.25rem;
-  }
-
-  .about-tabs-wrap::after {
-    display: block;
-  }
 }
 
 .about-tabpanel + .about-tabpanel {
@@ -703,12 +663,59 @@ a {
   margin-top: 0;
 }
 
-.js .about-tabpanel:not(.is-active) {
+.js .about-tabpanel:not(.is-active):not(.is-leaving) {
   display: none;
 }
 
 .about-tabpanel > p + p {
   margin-top: var(--space-s);
+}
+
+/* Tab switch: outgoing panel blurs/fades away while the incoming one settles in. */
+@keyframes about-panel-in {
+  from {
+    opacity: 0;
+    filter: blur(6px);
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: none;
+  }
+}
+
+@keyframes about-panel-out {
+  from {
+    opacity: 1;
+    filter: blur(0);
+    transform: none;
+  }
+  to {
+    opacity: 0;
+    filter: blur(6px);
+    transform: translateY(-6px);
+  }
+}
+
+.js .about-tabpanel.is-active {
+  position: relative;
+  z-index: 1;
+}
+
+.js .about-tabpanel.is-entering {
+  animation: about-panel-in 260ms var(--ease) 80ms both;
+}
+
+.js .about-tabpanel.is-leaving {
+  display: block;
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: 0;
+  pointer-events: none;
+  animation: about-panel-out 180ms ease-in forwards;
 }
 
 /* 08. Modalities ---------------------------------------------------------- */
@@ -771,7 +778,7 @@ a {
     display: grid;
     grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr);
     gap: var(--space-m) var(--space-l);
-    align-items: center;
+    align-items: start;
   }
 
   .about-tabs-wrap {
@@ -1022,7 +1029,8 @@ a.contact-item:hover .contact-arrow {
     transition-duration: 0.01ms !important;
   }
 
-  .section-halo .ring {
+  .js .about-tabpanel.is-entering,
+  .js .about-tabpanel.is-leaving {
     animation: none;
   }
 }
