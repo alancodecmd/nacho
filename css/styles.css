@@ -455,30 +455,110 @@ a {
 .hero-cta-wrap::before {
   content: "";
   position: absolute;
-  inset: -8px -12px;
+  inset: -10px -15px;
   z-index: -1;
   border-radius: calc(var(--radius-btn) + 0.75rem);
   background: radial-gradient(
     ellipse at 50% 50%,
-    rgba(104, 118, 86, 0.42) 0%,
-    rgba(104, 118, 86, 0.2) 52%,
-    rgba(200, 146, 110, 0.12) 70%,
+    rgba(104, 118, 86, 0.56) 0%,
+    rgba(104, 118, 86, 0.3) 52%,
+    rgba(200, 146, 110, 0.18) 70%,
     transparent 85%
   );
-  filter: blur(14px);
+  filter: blur(15px);
   pointer-events: none;
   animation: hero-cta-glow 3.6s ease-in-out infinite;
+}
+
+/* Header Hablemos: matching soft halo behind the compact button. */
+.header-cta-wrap {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  isolation: isolate;
+}
+
+.header-cta-wrap::before {
+  content: "";
+  position: absolute;
+  inset: -6px -9px;
+  z-index: -1;
+  border-radius: calc(0.5625rem + 0.45rem);
+  background: radial-gradient(
+    ellipse at 50% 50%,
+    rgba(104, 118, 86, 0.56) 0%,
+    rgba(104, 118, 86, 0.3) 52%,
+    rgba(200, 146, 110, 0.18) 70%,
+    transparent 85%
+  );
+  filter: blur(10px);
+  pointer-events: none;
+  animation: hero-cta-glow 3.6s ease-in-out infinite;
+}
+
+/* Soft sage ring radiating outward from each CTA once per pulse cycle. */
+.hero-cta-wrap::after,
+.header-cta-wrap::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border: 1.5px solid rgba(104, 118, 86, 0.55);
+  opacity: 0;
+  animation: cta-ring 3.6s ease-out infinite;
+}
+
+.hero-cta-wrap::after {
+  border-radius: var(--radius-btn);
+}
+
+.header-cta-wrap::after {
+  border-radius: 0.5625rem;
+}
+
+@keyframes cta-ring {
+  0% {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+  8% {
+    opacity: 0.55;
+  }
+  65% {
+    opacity: 0;
+    transform: scale(1.09);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.09);
+  }
+}
+
+/* Both primary CTAs breathe clearly in sync with their halos. */
+@keyframes cta-breathe {
+  0%,
+  100% {
+    scale: 1;
+  }
+  50% {
+    scale: 1.035;
+  }
+}
+
+.hero-cta,
+.header-cta-wrap .btn--small {
+  animation: cta-breathe 3.6s ease-in-out infinite;
 }
 
 @keyframes hero-cta-glow {
   0%,
   100% {
-    opacity: 0.55;
-    transform: scale(0.96);
+    opacity: 0.45;
+    transform: scale(0.94);
   }
   50% {
-    opacity: 0.95;
-    transform: scale(1.04);
+    opacity: 1;
+    transform: scale(1.08);
   }
 }
 
@@ -1457,9 +1537,22 @@ a.contact-item:focus-visible .contact-arrow {
     animation: none !important;
   }
 
-  .hero-cta-wrap::before {
+  .hero-cta-wrap::before,
+  .header-cta-wrap::before {
     animation: none;
     opacity: 0.65;
+  }
+
+  .hero-cta-wrap::after,
+  .header-cta-wrap::after {
+    animation: none;
+    opacity: 0;
+  }
+
+  .hero-cta,
+  .header-cta-wrap .btn--small {
+    animation: none;
+    scale: 1;
   }
 
   .hero-cta:hover,
