@@ -117,7 +117,20 @@
         <figure class="about-media">
           <div class="photo-wrap">
             <span class="photo-backing" aria-hidden="true"></span>
-            <img src="assets/img/profile.jpeg" width="1600" height="1600" loading="lazy" decoding="async" alt="Retrato de Ignacio Nahuel Pollicino, psicólogo.">
+            <div class="photo-cycle" role="img" aria-label="Retrato de Ignacio Nahuel Pollicino, psicólogo.">
+              <picture class="photo-slide photo-slide--a">
+                <source media="(min-width: 48rem)" type="image/avif" srcset="assets/img/profile-1-480.avif 480w, assets/img/profile-1-640.avif 640w, assets/img/profile-1-960.avif 960w" sizes="(min-width: 48rem) 31rem, 1px">
+                <source media="(min-width: 48rem)" type="image/webp" srcset="assets/img/profile-1-480.webp 480w, assets/img/profile-1-640.webp 640w, assets/img/profile-1-960.webp 960w" sizes="(min-width: 48rem) 31rem, 1px">
+                <source media="(min-width: 48rem)" type="image/jpeg" srcset="assets/img/profile-1-480.jpg 480w, assets/img/profile-1-640.jpg 640w, assets/img/profile-1-960.jpg 960w" sizes="(min-width: 48rem) 31rem, 1px">
+                <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="960" height="960" alt="" loading="lazy" decoding="async">
+              </picture>
+              <picture class="photo-slide photo-slide--b">
+                <source media="(min-width: 48rem)" type="image/avif" srcset="assets/img/profile-2-480.avif 480w, assets/img/profile-2-640.avif 640w, assets/img/profile-2-960.avif 960w" sizes="(min-width: 48rem) 31rem, 1px">
+                <source media="(min-width: 48rem)" type="image/webp" srcset="assets/img/profile-2-480.webp 480w, assets/img/profile-2-640.webp 640w, assets/img/profile-2-960.webp 960w" sizes="(min-width: 48rem) 31rem, 1px">
+                <source media="(min-width: 48rem)" type="image/jpeg" srcset="assets/img/profile-2-480.jpg 480w, assets/img/profile-2-640.jpg 640w, assets/img/profile-2-960.jpg 960w" sizes="(min-width: 48rem) 31rem, 1px">
+                <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="960" height="960" alt="" loading="lazy" decoding="async">
+              </picture>
+            </div>
           </div>
         </figure>
         <div class="about-panel">
@@ -135,7 +148,18 @@
           <div class="about-panels">
             <div class="about-tabpanel is-active" id="panel-sobre-mi" role="tabpanel" aria-labelledby="tab-sobre-mi">
               <div class="about-intro">
-                <img class="about-avatar" src="assets/img/profile.jpeg" width="144" height="144" loading="lazy" decoding="async" alt="Retrato de Ignacio Nahuel Pollicino, psicólogo.">
+                <span class="about-avatar" role="img" aria-label="Retrato de Ignacio Nahuel Pollicino, psicólogo.">
+                  <picture class="avatar-slide avatar-slide--a">
+                    <source type="image/avif" srcset="assets/img/profile-1-160.avif 160w, assets/img/profile-1-320.avif 320w" sizes="68px">
+                    <source type="image/webp" srcset="assets/img/profile-1-160.webp 160w, assets/img/profile-1-320.webp 320w" sizes="68px">
+                    <img src="assets/img/profile-1-320.jpg" width="160" height="160" loading="lazy" decoding="async" alt="">
+                  </picture>
+                  <picture class="avatar-slide avatar-slide--b">
+                    <source type="image/avif" srcset="assets/img/profile-2-160.avif 160w, assets/img/profile-2-320.avif 320w" sizes="68px">
+                    <source type="image/webp" srcset="assets/img/profile-2-160.webp 160w, assets/img/profile-2-320.webp 320w" sizes="68px">
+                    <img src="assets/img/profile-2-320.jpg" width="160" height="160" loading="lazy" decoding="async" alt="">
+                  </picture>
+                </span>
                 <p>Soy Licenciado en Psicología por la Universidad de Buenos Aires (UBA).</p>
               </div>
               <p>Actualmente me desempeño en dos ámbitos bien definidos: por un lado, trabajo en el ejercicio de la psicología clínica acompañando procesos terapéuticos individuales; por otro, cumplo funciones como coordinador en REDAT, enfocándome en la gestión, el seguimiento y la organización operativa de los casos.</p>
