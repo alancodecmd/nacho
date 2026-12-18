@@ -429,6 +429,60 @@ a {
   align-items: flex-start;
 }
 
+/* Primary CTA: soft breathing halo + gentle hover lift. */
+.hero-cta-wrap {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  max-width: 26rem;
+}
+
+.hero-cta-wrap::before {
+  content: "";
+  position: absolute;
+  inset: -8px -12px;
+  z-index: -1;
+  border-radius: calc(var(--radius-btn) + 0.75rem);
+  background: radial-gradient(
+    ellipse at 50% 50%,
+    rgba(104, 118, 86, 0.42) 0%,
+    rgba(104, 118, 86, 0.2) 52%,
+    rgba(200, 146, 110, 0.12) 70%,
+    transparent 85%
+  );
+  filter: blur(14px);
+  pointer-events: none;
+  animation: hero-cta-glow 3.6s ease-in-out infinite;
+}
+
+@keyframes hero-cta-glow {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(0.96);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scale(1.04);
+  }
+}
+
+.hero-cta {
+  width: 100%;
+  transition: background-color var(--dur) var(--ease),
+    transform var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
+}
+
+.hero-cta:hover,
+.hero-cta:focus-visible {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 24px -12px rgba(51, 53, 47, 0.45);
+}
+
+.hero-cta:active {
+  transform: translateY(0);
+}
+
 /* 07. Sections ------------------------------------------------------------ */
 .section--divided {
   border-top: 1px solid var(--line);
@@ -729,6 +783,44 @@ a {
 .about-tabs-arrow .icon {
   width: 1.35rem;
   height: 1.35rem;
+}
+
+@keyframes tab-arrow-nudge-right {
+  0%, 60%, 100% {
+    transform: translateX(0);
+    opacity: 0.78;
+  }
+  72%, 80% {
+    transform: translateX(4px);
+    opacity: 1;
+  }
+  90% {
+    transform: translateX(0);
+    opacity: 0.78;
+  }
+}
+
+@keyframes tab-arrow-nudge-left {
+  0%, 60%, 100% {
+    transform: translateX(0);
+    opacity: 0.78;
+  }
+  72%, 80% {
+    transform: translateX(-4px);
+    opacity: 1;
+  }
+  90% {
+    transform: translateX(0);
+    opacity: 0.78;
+  }
+}
+
+.about-tabs-wrap.is-scrollable .about-tabs-arrow--next:not(:disabled) .icon {
+  animation: tab-arrow-nudge-right 2.4s ease-in-out infinite;
+}
+
+.about-tabs-wrap.is-scrollable .about-tabs-arrow--prev:not(:disabled) .icon {
+  animation: tab-arrow-nudge-left 2.4s ease-in-out infinite;
 }
 
 @media (max-width: 63.99rem) {
@@ -1182,6 +1274,20 @@ a.contact-item:hover .contact-arrow {
   .js .about-tabpanel.is-entering,
   .js .about-tabpanel.is-leaving {
     animation: none;
+  }
+
+  .about-tabs-arrow .icon {
+    animation: none !important;
+  }
+
+  .hero-cta-wrap::before {
+    animation: none;
+    opacity: 0.65;
+  }
+
+  .hero-cta:hover,
+  .hero-cta:focus-visible {
+    transform: none;
   }
 }
 
