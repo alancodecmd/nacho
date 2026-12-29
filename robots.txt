@@ -1,0 +1,11 @@
+# ignaciopollicino.com.ar — public site, all pages crawlable
+User-agent: Googlebot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: *
+Allow: /
+
+Sitemap: https://ignaciopollicino.com.ar/sitemap.xml

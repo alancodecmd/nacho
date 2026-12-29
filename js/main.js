@@ -515,6 +515,20 @@
       hideEventTypeDetails: false,
       layout: "month_view",
     });
+
+    /* Measurement signal only when a booking is completed: no booking or
+       personal data is passed to dataLayer (see js/consent.js). */
+    try {
+      window.Cal.ns[NAMESPACE]("on", {
+        action: "bookingSuccessful",
+        callback: () => {
+          window.dataLayer = window.dataLayer || [];
+          window.dataLayer.push({ event: "cal_turno_solicitado" });
+        },
+      });
+    } catch {
+      /* older embed without event support */
+    }
   };
 
   initInline();

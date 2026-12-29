@@ -1,6 +1,7 @@
 /* ==========================================================================
    Lic. Ignacio Nahuel Pollicino — Psicología
-   Single stylesheet. No build step, self-hosted Source Sans 3, no external requests.
+   Single stylesheet. No build step, self-hosted Source Sans 3. External requests: only
+   Cal.com (booking) and Google Tag Manager (only after cookie consent).
 
    01. Design tokens (edit these to re-skin the whole site)
    02. Reset & base
@@ -440,8 +441,9 @@ a {
 
 .hero-actions {
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-xs) var(--space-s);
 }
 
 /* Primary CTA: soft breathing halo + gentle hover lift. */
@@ -1254,12 +1256,26 @@ a {
 .closing-band {
   position: relative;
   isolation: isolate;
-  overflow: hidden;
   background: var(--cream);
 }
 
-.closing-band::before,
-.closing-band::after {
+/* Viewport-anchored art layer: it stays pinned while the closing band scrolls
+   and keeps its framing when the FAQ accordion changes the band's height. */
+.closing-band__art {
+  position: sticky;
+  top: 0;
+  z-index: -1;
+  height: 100vh;
+  height: 100svh;
+  margin-bottom: -100vh;
+  margin-bottom: -100svh;
+  overflow: hidden;
+  isolation: isolate;
+  pointer-events: none;
+}
+
+.closing-band__art::before,
+.closing-band__art::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -1268,15 +1284,9 @@ a {
 
 /* Three staggered washes using the illustration's own palette (peach,
    terracotta, sage, warm blush), breathing slowly behind the artwork. */
-.closing-band__glow {
-  position: absolute;
-  inset: 0;
-  z-index: -3;
-  pointer-events: none;
-}
-
 .closing-band__wash {
   position: absolute;
+  z-index: -3;
   width: clamp(24rem, 58vw, 48rem);
   aspect-ratio: 1.1;
   opacity: 0.7;
@@ -1350,7 +1360,7 @@ a {
 
 /* Illustration softened behind a cream veil; the same treatment applies at
    every viewport size so the art never competes with the content. */
-.closing-band::before {
+.closing-band__art::before {
   z-index: -2;
   inset: -1.5rem;
   background: url("../assets/img/botanical-conversation.svg") no-repeat 72%
@@ -1359,7 +1369,7 @@ a {
   opacity: 0.75;
 }
 
-.closing-band::after {
+.closing-band__art::after {
   z-index: -1;
   background:
     linear-gradient(
@@ -1834,4 +1844,253 @@ a.contact-item:focus-visible .contact-arrow {
   .site-header {
     background: Canvas;
   }
+}
+
+/* 12. Header actions (Preguntas frecuentes + Solicitar turno) ------------- */
+.header-actions {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  gap: 0.4rem;
+}
+
+.header-faq {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.header-faq .icon {
+  width: 1.125rem;
+  height: 1.125rem;
+}
+
+/* On phones the FAQ button moves next to the hero CTA instead of the header. */
+.hero-faq {
+  display: none;
+}
+
+.hero-faq .icon {
+  width: 1.125rem;
+  height: 1.125rem;
+}
+
+@media (max-width: 39.99rem) {
+  .header-faq {
+    display: none;
+  }
+
+  .hero-faq {
+    display: inline-flex;
+  }
+}
+
+/* 13. Preguntas frecuentes ------------------------------------------------ */
+.section--faq {
+  border-top: 1px solid var(--line);
+}
+
+.faq-list {
+  max-width: 46rem;
+  margin-top: var(--space-m);
+  border-top: 1px solid var(--line);
+}
+
+.faq-item {
+  border-bottom: 1px solid var(--line);
+}
+
+.faq-item summary {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-s);
+  padding: var(--space-s) 0;
+  cursor: pointer;
+  color: var(--ink);
+  font-size: var(--step-0);
+  font-weight: 600;
+  line-height: 1.45;
+  list-style: none;
+  transition: color var(--dur) var(--ease);
+}
+
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-item summary::after {
+  content: "+";
+  flex: none;
+  width: 1.5rem;
+  color: var(--green-hover);
+  font-size: 1.35em;
+  font-weight: 600;
+  line-height: 1;
+  text-align: center;
+}
+
+.faq-item[open] summary::after {
+  content: "–";
+}
+
+.faq-item summary:hover,
+.faq-item summary:focus-visible {
+  color: var(--green-hover);
+}
+
+.faq-item p {
+  padding-bottom: var(--space-s);
+  line-height: 1.65;
+}
+
+/* 14. Booking fallback link ----------------------------------------------- */
+.booking-direct {
+  margin-top: var(--space-s);
+  color: var(--muted);
+  font-size: var(--step--1);
+}
+
+/* 15. Footer legal links -------------------------------------------------- */
+.footer-legal {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.75rem;
+}
+
+.footer-legal a,
+.footer-link-btn {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+  cursor: pointer;
+  transition: color var(--dur) var(--ease);
+}
+
+.footer-legal a:hover,
+.footer-legal a:focus-visible,
+.footer-link-btn:hover,
+.footer-link-btn:focus-visible {
+  color: var(--ink);
+}
+
+/* 16. Cookie consent banner ----------------------------------------------- */
+.cookie-banner {
+  position: fixed;
+  inset-inline: 0;
+  bottom: 0;
+  z-index: 40;
+  padding: 0.85rem 0;
+  border-top: 1px solid var(--line);
+  background: var(--surface);
+  box-shadow: 0 -14px 32px -24px rgba(51, 53, 47, 0.5);
+  font-size: var(--step--1);
+  line-height: 1.5;
+}
+
+.cookie-banner[hidden] {
+  display: none;
+}
+
+.cookie-banner__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-s) var(--space-m);
+}
+
+.cookie-banner__inner p {
+  flex: 1 1 22rem;
+  max-width: 44rem;
+}
+
+.cookie-banner__actions {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.btn--outline {
+  background: transparent;
+  color: var(--ink);
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+}
+
+.btn--outline:hover {
+  background: rgba(255, 255, 255, 0.55);
+  color: var(--ink);
+}
+
+.btn--outline:active {
+  background: var(--line);
+  transform: translateY(1px);
+}
+
+/* 17. Privacy page -------------------------------------------------------- */
+.section--legal {
+  padding-top: calc(var(--header-h) + var(--section-pad));
+  padding-bottom: var(--space-xl);
+}
+
+.section--legal h1 {
+  margin-bottom: var(--space-xs);
+  font-size: var(--step-2);
+  line-height: 1.15;
+}
+
+.section--legal .legal-updated {
+  margin-bottom: var(--space-l);
+  color: var(--muted);
+  font-size: var(--step--1);
+}
+
+.section--legal h2 {
+  margin-top: var(--space-l);
+}
+
+.section--legal ul {
+  max-width: var(--measure);
+  margin: var(--space-xs) 0 var(--space-s);
+  padding-left: 1.25rem;
+}
+
+.section--legal li + li {
+  margin-top: var(--space-2xs);
+}
+
+.section--legal .legal-actions {
+  margin-top: var(--space-m);
+}
+
+.site-footer--legal {
+  padding-bottom: var(--space-s);
+}
+
+/* 18. Selección de texto -------------------------------------------------- */
+/* El texto de la página no se puede seleccionar; se exceptúan los datos de
+   contacto para que quien quiera escribir pueda copiar teléfono o email. */
+body {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+input,
+textarea,
+[contenteditable] {
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+.contact-list,
+.contact-list * {
+  -webkit-user-select: text;
+  user-select: text;
+  -webkit-touch-callout: default;
 }
