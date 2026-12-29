@@ -411,10 +411,10 @@
 
   /* Cal.com inline calendar: loaded immediately on page entry -------------- */
   const panel = document.querySelector(".booking-panel[data-cal-link]");
-  const inlineEl = panel?.querySelector("#my-cal-inline-60min");
+  const inlineEl = panel?.querySelector("#my-cal-inline-sesion");
   if (!panel || !inlineEl) return;
 
-  const NAMESPACE = "60min";
+  const NAMESPACE = "sesion";
   const calLink = panel.dataset.calLink;
   const errorEl = panel.querySelector(".booking-error");
   let started = false;
@@ -505,7 +505,7 @@
     timeout = window.setTimeout(() => finish(false), 12000);
 
     window.Cal.ns[NAMESPACE]("inline", {
-      elementOrSelector: "#my-cal-inline-60min",
+      elementOrSelector: "#my-cal-inline-sesion",
       config: { layout: "month_view", useSlotsViewOnSmallScreen: "true" },
       calLink,
     });
