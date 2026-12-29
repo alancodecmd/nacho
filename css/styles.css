@@ -1884,6 +1884,18 @@ a.contact-item:focus-visible .contact-arrow {
   }
 }
 
+/* Narrow phones: tighter hero buttons so CTA + FAQ stay on one row. */
+@media (max-width: 21.875rem) {
+  .hero-actions {
+    gap: 0.5rem;
+  }
+
+  .hero-cta.btn--wide,
+  .hero-faq {
+    padding-inline: 0.85rem;
+  }
+}
+
 /* 13. Preguntas frecuentes ------------------------------------------------ */
 .section--faq {
   border-top: 1px solid var(--line);
