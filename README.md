@@ -18,5 +18,7 @@ Single-page site for Lic. Ignacio Nahuel Pollicino (Psicólogo UBA, MN 91075 · 
 - **Google Tag Manager**: put the container ID in `<meta name="google-tag-manager" content="">`
   in both HTML files (empty = no measurement script loads). Configure GA4 + Ads conversion on
   `solicitar_turno_click` / `cal_turno_solicitado` without PII, remarketing or personalized ads.
+  Extra click events: `preguntas_click` (FAQ buttons) and `contacto_click` (contact links, with
+  `contact_channel`) — see `notes/2026-12-29-gtm-ga4-pasos.md`.
 - **JSON-LD `sameAs`**: add Google Business Profile and Doctoralia URLs once provided.
 - Never push or deploy without the owner's explicit approval.

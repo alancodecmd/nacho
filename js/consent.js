@@ -98,14 +98,20 @@
     });
   });
 
-  /* CTA click events (location label only; no personal data). */
+  /* CTA click events (location/channel labels only; no personal data).
+     data-cta-event sets the event name (default solicitar_turno_click);
+     data-cta-channel adds contact_channel for the #contacto links. */
   document.addEventListener("click", (event) => {
-    const cta = event.target.closest?.("[data-cta]");
+    const cta = event.target.closest?.("[data-cta], [data-cta-event]");
     if (!cta) return;
-    window.dataLayer.push({
-      event: "solicitar_turno_click",
-      cta_location: cta.getAttribute("data-cta"),
-    });
+    const payload = {
+      event: cta.getAttribute("data-cta-event") || "solicitar_turno_click",
+    };
+    const location = cta.getAttribute("data-cta");
+    if (location) payload.cta_location = location;
+    const channel = cta.getAttribute("data-cta-channel");
+    if (channel) payload.contact_channel = channel;
+    window.dataLayer.push(payload);
   });
 
   /* Let pages reopen the banner programmatically if needed. */
