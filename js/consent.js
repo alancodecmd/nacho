@@ -8,7 +8,12 @@
   const GTM_READY = /^GTM-[A-Z0-9]+$/i.test(GTM_ID);
 
   window.dataLayer = window.dataLayer || [];
-  const gtag = (...args) => window.dataLayer.push(args);
+  /* Consent Mode only recognizes the native `arguments` object. A rest-args
+     arrow function pushes a plain Array and GTM/gtag.js silently ignores it
+     (Tag Assistant then reports consent as not configured). Keep this form. */
+  function gtag() {
+    window.dataLayer.push(arguments);
+  }
 
   /* Ad personalisation and ad user data stay denied even after accepting:
      no remarketing and no personal data sent to Google. */
@@ -45,12 +50,24 @@
   };
 
   let gtmLoaded = false;
+  let measurementGranted = false;
+  const denyMeasurement = () => {
+    gtag("consent", "update", {
+      analytics_storage: "denied",
+      ad_storage: "denied",
+      ad_user_data: "denied",
+      ad_personalization: "denied",
+    });
+  };
   const loadGtm = () => {
     if (!GTM_READY || gtmLoaded) return;
     gtmLoaded = true;
+    measurementGranted = true;
     gtag("consent", "update", {
       analytics_storage: "granted",
       ad_storage: "granted",
+      ad_user_data: "denied",
+      ad_personalization: "denied",
     });
     window.dataLayer.push({ "gtm.start": Date.now(), event: "gtm.js" });
     const script = document.createElement("script");
@@ -73,7 +90,12 @@
     if (choice === "granted") {
       loadGtm();
     } else {
+      measurementGranted = false;
+      denyMeasurement();
       clearMeasurementCookies();
+      /* GTM cannot be unloaded from an already-loaded page: reload so no more
+         hits are sent after withdrawing consent (stored "denied" skips GTM). */
+      if (gtmLoaded) window.location.reload();
     }
   };
 
@@ -102,6 +124,7 @@
      data-cta-event sets the event name (default solicitar_turno_click);
      data-cta-channel adds contact_channel for the #contacto links. */
   document.addEventListener("click", (event) => {
+    if (!measurementGranted) return;
     const cta = event.target.closest?.("[data-cta], [data-cta-event]");
     if (!cta) return;
     const payload = {
@@ -113,6 +136,10 @@
     if (channel) payload.contact_channel = channel;
     window.dataLayer.push(payload);
   });
+
+  /* Other scripts (Cal.com booking signal in js/main.js) must not queue
+     measurement events before consent is granted. */
+  window.nachoMeasurementAllowed = () => measurementGranted;
 
   /* Let pages reopen the banner programmatically if needed. */
   window.nachoCookieSettings = () => {

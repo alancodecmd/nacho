@@ -522,6 +522,7 @@
       window.Cal.ns[NAMESPACE]("on", {
         action: "bookingSuccessful",
         callback: () => {
+          if (!window.nachoMeasurementAllowed?.()) return;
           window.dataLayer = window.dataLayer || [];
           window.dataLayer.push({ event: "cal_turno_solicitado" });
         },
